@@ -1,0 +1,163 @@
+/**app.wxss**/
+page {
+  background: #F5F5F5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Helvetica Neue', sans-serif;
+}
+
+.container {
+  min-height: 100vh;
+  padding-bottom: 100rpx;
+}
+
+/* 通用按钮样式 */
+button {
+  background: initial;
+  border: none;
+}
+
+button:focus {
+  outline: 0;
+}
+
+button::after {
+  border: none;
+}
+
+.btn-primary {
+  background-color: #4A90E2;
+  color: #fff;
+  border-radius: 8rpx;
+  font-size: 32rpx;
+  padding: 20rpx 40rpx;
+}
+
+.btn-primary:active {
+  background-color: #357ABD;
+}
+
+.btn-secondary {
+  background-color: #fff;
+  color: #4A90E2;
+  border: 2rpx solid #4A90E2;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  padding: 18rpx 36rpx;
+}
+
+.btn-outline {
+  background-color: #fff;
+  color: #666;
+  border: 2rpx solid #ddd;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  padding: 16rpx 32rpx;
+}
+
+/* 状态徽章 */
+.badge {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.badge-open {
+  background-color: #E8F5E9;
+  color: #43A047;
+}
+
+.badge-full {
+  background-color: #FFF3E0;
+  color: #FB8C00;
+}
+
+.badge-deadline {
+  background-color: #FFEBEE;
+  color: #E53935;
+}
+
+.badge-ended {
+  background-color: #ECEFF1;
+  color: #757575;
+}
+
+/* 卡片样式 */
+.card {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 输入框样式 */
+.input-group {
+  margin-bottom: 24rpx;
+}
+
+.input-label {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.input-required::before {
+  content: '*';
+  color: #E53935;
+  margin-right: 4rpx;
+}
+
+/* 所有输入框基础样式 */
+.input-field {
+  width: 100%;
+  min-height: 88rpx;
+  padding: 20rpx;
+  border: 2rpx solid #E0E0E0;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  line-height: 1.5;
+  box-sizing: border-box;
+  color: #333;
+  background: #fff;
+  display: flex;
+  align-items: center;
+}
+
+.input-field:focus {
+  border-color: #4A90E2;
+  outline: none;
+}
+
+/* 专门的 input 和 textarea 样式 */
+input.input-field,
+textarea.input-field {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+textarea.input-field {
+  min-height: 160rpx;
+  line-height: 1.6;
+  padding-top: 20rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 100rpx 40rpx;
+  color: #999;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.3;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}

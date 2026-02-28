@@ -1,0 +1,158 @@
+<!--pages/activity/detail.wxml-->
+<view class="container" wx:if="{{!loading}}">
+  <!-- 活动信息卡片 -->
+  <view class="card activity-info">
+    <view class="activity-header">
+      <text class="activity-title">{{activity.title}}</text>
+      <view class="badge {{statusClass}}">{{statusText}}</view>
+    </view>
+
+    <view class="info-section">
+      <view class="info-row">
+        <text class="icon">🕐</text>
+        <text class="info-text">{{timeDisplay}}</text>
+      </view>
+
+      <view class="info-row" wx:if="{{activity.deadline}}">
+        <text class="icon">⏰</text>
+        <text class="info-text">报名截止：{{deadlineDisplay}}</text>
+      </view>
+
+      <view class="info-row">
+        <text class="icon">📍</text>
+        <text class="info-text">{{activity.location}}</text>
+      </view>
+
+      <view class="info-row">
+        <text class="icon">👥</text>
+        <text class="info-text">人数上限：{{activity.maxCount}}人</text>
+      </view>
+
+      <view class="info-row">
+        <text class="icon">💰</text>
+        <text class="info-text">费用：男{{activity.malePrice}}元 / 女{{activity.femalePrice}}元</text>
+      </view>
+
+      <view class="description" wx:if="{{activity.description}}">
+        <text class="desc-text">{{activity.description}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计信息卡片 -->
+  <view class="card stats-card">
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{stats.confirmedCount}}</text>
+        <text class="stat-label">已报名</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.waitlistCount}}</text>
+        <text class="stat-label">候补</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.confirmedMaleCount}}</text>
+        <text class="stat-label">男</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.confirmedFemaleCount}}</text>
+        <text class="stat-label">女</text>
+      </view>
+    </view>
+    <view class="total-amount">
+      <text class="amount-label">总金额：</text>
+      <text class="amount-value">¥{{stats.totalAmount}}</text>
+    </view>
+    <!-- 费用结算按钮 -->
+    <view class="settle-btn-wrapper" wx:if="{{stats.confirmedCount > 0}}">
+      <button class="btn-outline settle-btn" bindtap="onSettle">💰 查看费用结算</button>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons" wx:if="{{activityStatus !== 'ENDED'}}">
+    <button
+      class="btn-primary action-btn-main"
+      bindtap="onSignup"
+      disabled="{{activityStatus === 'DEADLINE'}}"
+    >
+      {{mainButtonText}}
+    </button>
+    <button
+      class="btn-secondary action-btn-sub"
+      bindtap="onProxySignup"
+      wx:if="{{activityStatus !== 'DEADLINE'}}"
+    >
+      替别人报名
+    </button>
+  </view>
+
+  <!-- 报名列表 -->
+  <view class="card list-card">
+    <view class="list-tabs">
+      <view
+        class="tab-item {{currentTab === 'confirmed' ? 'active' : ''}}"
+        bindtap="switchTab"
+        data-tab="confirmed"
+      >
+        已报名
+        <text class="tab-count" wx:if="{{stats.confirmedCount > 0}}">{{stats.confirmedCount}}</text>
+      </view>
+      <view
+        class="tab-item {{currentTab === 'waitlist' ? 'active' : ''}}"
+        bindtap="switchTab"
+        data-tab="waitlist"
+      >
+        候补
+        <text class="tab-count" wx:if="{{stats.waitlistCount > 0}}">{{stats.waitlistCount}}</text>
+      </view>
+    </view>
+
+    <view class="list-content">
+      <view class="empty-state" wx:if="{{currentList.length === 0}}">
+        <text class="empty-text">暂无数据</text>
+      </view>
+
+      <view
+        class="list-item"
+        wx:for="{{currentList}}"
+        wx:key="_id"
+      >
+        <view class="item-left">
+          <view class="player-info">
+            <text class="player-name">{{item.playerName}}</text>
+            <text class="player-gender">{{item.gender === 'M' ? '男' : '女'}}</text>
+          </view>
+          <view class="signup-meta">
+            <text class="signup-time">{{item.timeDisplay}}</text>
+            <text class="proxy-tag" wx:if="{{item.isProxy}}">{{item.createdByNick}} 代报</text>
+          </view>
+          <view class="remark" wx:if="{{item.remark}}">备注：{{item.remark}}</view>
+        </view>
+
+        <!-- 移除按钮（仅发起人可见） -->
+        <view
+          class="remove-btn"
+          wx:if="{{isCreator}}"
+          bindtap="onRemove"
+          data-id="{{item._id}}"
+          data-name="{{item.playerName}}"
+        >
+          移除
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 报名弹窗 -->
+<signup-modal
+  visible="{{showSignupModal}}"
+  title="{{modalTitle}}"
+  isProxy="{{isProxySignup}}"
+  bind:submit="onSignupSubmit"
+/>
+
+<view class="loading-container" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>

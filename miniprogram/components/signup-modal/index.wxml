@@ -1,0 +1,102 @@
+<!--components/signup-modal/index.wxml-->
+<view class="signup-modal" wx:if="{{visible}}">
+  <view class="modal-mask" bindtap="onClose"></view>
+  <view class="modal-container" catchtap="stopPropagation">
+    <!-- 关闭按钮 -->
+    <view class="modal-close" bindtap="onClose">
+      <text class="close-icon">✕</text>
+    </view>
+
+    <!-- 标题 -->
+    <view class="modal-header">
+      <text class="modal-title">{{title}}</text>
+      <text class="modal-subtitle">请填写报名信息</text>
+    </view>
+
+    <!-- 表单内容 -->
+    <view class="modal-body">
+      <!-- 姓名输入 -->
+      <view class="form-item">
+        <view class="form-label">
+          <text class="label-text">姓名</text>
+          <text class="label-required">*</text>
+        </view>
+        <view class="input-wrapper">
+          <input
+            class="form-input"
+            placeholder="请输入姓名（2-20字）"
+            placeholder-class="input-placeholder"
+            value="{{formData.playerName}}"
+            bindinput="onNameInput"
+            maxlength="20"
+          />
+        </view>
+      </view>
+
+      <!-- 性别选择 -->
+      <view class="form-item">
+        <view class="form-label">
+          <text class="label-text">性别</text>
+          <text class="label-required">*</text>
+        </view>
+        <view class="gender-options">
+          <view
+            class="gender-card {{formData.gender === 'M' ? 'gender-male active' : ''}}"
+            bindtap="onGenderSelect"
+            data-gender="M"
+          >
+            <view class="gender-icon">👨</view>
+            <text class="gender-text">男</text>
+            <view class="check-icon" wx:if="{{formData.gender === 'M'}}">✓</view>
+          </view>
+          <view
+            class="gender-card {{formData.gender === 'F' ? 'gender-female active' : ''}}"
+            bindtap="onGenderSelect"
+            data-gender="F"
+          >
+            <view class="gender-icon">👩</view>
+            <text class="gender-text">女</text>
+            <view class="check-icon" wx:if="{{formData.gender === 'F'}}">✓</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 备注输入 -->
+      <view class="form-item">
+        <view class="form-label">
+          <text class="label-text">备注</text>
+          <text class="label-optional">（选填）</text>
+        </view>
+        <view class="textarea-wrapper">
+          <textarea
+            class="form-textarea"
+            placeholder="如有特殊需求可备注"
+            placeholder-class="input-placeholder"
+            value="{{formData.remark}}"
+            bindinput="onRemarkInput"
+            maxlength="100"
+            auto-height
+          />
+          <view class="char-count">{{formData.remark.length}}/100</view>
+        </view>
+      </view>
+
+      <!-- 代报名提示 -->
+      <view class="proxy-banner" wx:if="{{isProxy}}">
+        <view class="banner-icon">ℹ️</view>
+        <view class="banner-text">
+          <text class="banner-title">代报名模式</text>
+          <text class="banner-desc">您正在替他人报名，费用将由您支付</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部按钮 -->
+    <view class="modal-footer">
+      <button class="btn-cancel" bindtap="onClose">取消</button>
+      <button class="btn-confirm" bindtap="onConfirm" disabled="{{!formData.playerName || !formData.gender}}">
+        确认报名
+      </button>
+    </view>
+  </view>
+</view>

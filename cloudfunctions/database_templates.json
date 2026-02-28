@@ -1,0 +1,37 @@
+{
+  "activities": {
+    "document_template": {
+      "_id": "auto_generated",
+      "title": "",
+      "description": "",
+      "startTime": 0,
+      "endTime": 0,
+      "deadline": null,
+      "location": "",
+      "maxCount": 0,
+      "malePrice": 0,
+      "femalePrice": 0,
+      "creatorOpenId": "",
+      "status": "OPEN",
+      "createdAt": 0,
+      "updatedAt": 0
+    }
+  },
+
+  "signups": {
+    "document_template": {
+      "_id": "auto_generated",
+      "activityId": "",
+      "playerName": "",
+      "gender": "M",
+      "status": "CONFIRMED",
+      "waitlistNo": null,
+      "remark": "",
+      "createdByOpenId": "",
+      "isProxy": false,
+      "createdByNick": "",
+      "createdAt": 0,
+      "updatedAt": 0
+    }
+  }
+}

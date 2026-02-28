@@ -1,0 +1,89 @@
+<!--pages/activity/settle.wxml-->
+<view class="container" wx:if="{{!loading}}">
+  <!-- 标题栏 -->
+  <view class="header">
+    <text class="title">费用结算</text>
+    <text class="subtitle">{{activity.title}}</text>
+  </view>
+
+  <!-- 统计汇总 -->
+  <view class="card summary-card">
+    <view class="summary-row">
+      <text class="summary-label">报名人数</text>
+      <text class="summary-value">{{stats.confirmedCount}}人</text>
+    </view>
+    <view class="summary-row">
+      <text class="summary-label">总费用</text>
+      <text class="summary-value amount">¥{{stats.totalAmount}}</text>
+    </view>
+    <view class="summary-row">
+      <text class="summary-label">代报人数</text>
+      <text class="summary-value">{{proxyCount}}人</text>
+    </view>
+  </view>
+
+  <!-- 结算明细 -->
+  <view class="card">
+    <view class="section-title">结算明细</view>
+
+    <!-- 按付款人分组 -->
+    <view class="settler-list">
+      <view
+        class="settler-item"
+        wx:for="{{settleList}}"
+        wx:key="_id"
+      >
+        <view class="settler-header">
+          <view class="settler-info">
+            <text class="settler-name">{{item.name}}</text>
+            <text class="settler-tag" wx:if="{{item.isProxy}}">代{{item.proxyCount}}人</text>
+            <text class="settler-tag creator" wx:if="{{item.isCreator}}">发起人</text>
+          </view>
+          <text class="settler-total">¥{{item.total}}</text>
+        </view>
+
+        <!-- 费用明细 -->
+        <view class="fee-details">
+          <view
+            class="fee-item"
+            wx:for="{{item.details}}"
+            wx:for-item="detail"
+            wx:key="index"
+          >
+            <text class="fee-name">{{detail.name}}</text>
+            <text class="fee-fee">¥{{detail.fee}}</text>
+            <text class="fee-gender">{{detail.gender === 'M' ? '男' : '女'}}</text>
+            <text class="fee-mark" wx:if="{{detail.isSelf}}">本人</text>
+            <text class="fee-mark proxy" wx:else>代报</text>
+          </view>
+        </view>
+
+        <!-- 小计 -->
+        <view class="settler-footer">
+          <text class="footer-label">小计</text>
+          <text class="footer-value">¥{{item.total}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{settleList.length === 0}}">
+      <text class="empty-text">暂无报名数据</text>
+    </view>
+  </view>
+
+  <!-- 底部说明 -->
+  <view class="tips">
+    <text class="tip-text">💡 代报说明：代报人的费用包含被代报人的费用</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn-outline" bindtap="goBack">返回详情</button>
+    <button class="btn-primary" bindtap="onShare">分享结算单</button>
+  </view>
+</view>
+
+<view class="loading-container" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>

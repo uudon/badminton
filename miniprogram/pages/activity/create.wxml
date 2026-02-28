@@ -1,0 +1,129 @@
+<!--pages/activity/create.wxml-->
+<view class="container">
+  <view class="form-container">
+    <view class="form-title">发起新活动</view>
+
+    <view class="card">
+      <!-- 活动标题 -->
+      <view class="input-group">
+        <label class="input-label input-required">活动标题</label>
+        <input
+          class="input-field"
+          placeholder="例如：周日晚羽毛球活动"
+          value="{{form.title}}"
+          bindinput="onTitleInput"
+          maxlength="50"
+        />
+      </view>
+
+      <!-- 开始时间 -->
+      <view class="input-group">
+        <label class="input-label input-required">开始时间</label>
+        <picker
+          mode="multiSelector"
+          range="{{timeRange}}"
+          value="{{startTimeIndex}}"
+          bindchange="onStartTimeChange"
+        >
+          <view class="input-field picker-field">
+            {{form.startTimeDisplay || '请选择开始时间'}}
+          </view>
+        </picker>
+      </view>
+
+      <!-- 结束时间 -->
+      <view class="input-group">
+        <label class="input-label input-required">结束时间</label>
+        <picker
+          mode="multiSelector"
+          range="{{timeRange}}"
+          value="{{endTimeIndex}}"
+          bindchange="onEndTimeChange"
+        >
+          <view class="input-field picker-field">
+            {{form.endTimeDisplay || '请选择结束时间'}}
+          </view>
+        </picker>
+      </view>
+
+      <!-- 地点 -->
+      <view class="input-group">
+        <label class="input-label input-required">活动地点</label>
+        <input
+          class="input-field"
+          placeholder="例如：体育馆羽毛球场"
+          value="{{form.location}}"
+          bindinput="onLocationInput"
+          maxlength="100"
+        />
+      </view>
+
+      <!-- 人数上限 -->
+      <view class="input-group">
+        <label class="input-label input-required">人数上限</label>
+        <input
+          class="input-field"
+          type="number"
+          placeholder="请输入人数上限"
+          value="{{form.maxCount}}"
+          bindinput="onMaxCountInput"
+        />
+      </view>
+
+      <!-- 男士价格 -->
+      <view class="input-group">
+        <label class="input-label input-required">男士费用（元/人）</label>
+        <input
+          class="input-field"
+          type="digit"
+          placeholder="请输入男士费用"
+          value="{{form.malePrice}}"
+          bindinput="onMalePriceInput"
+        />
+      </view>
+
+      <!-- 女士价格 -->
+      <view class="input-group">
+        <label class="input-label input-required">女士费用（元/人）</label>
+        <input
+          class="input-field"
+          type="digit"
+          placeholder="请输入女士费用"
+          value="{{form.femalePrice}}"
+          bindinput="onFemalePriceInput"
+        />
+      </view>
+
+      <!-- 报名截止时间 -->
+      <view class="input-group">
+        <label class="input-label">报名截止时间（选填）</label>
+        <picker
+          mode="multiSelector"
+          range="{{timeRange}}"
+          value="{{deadlineIndex}}"
+          bindchange="onDeadlineChange"
+        >
+          <view class="input-field picker-field">
+            {{form.deadlineDisplay || '请选择截止时间（默认活动开始前截止）'}}
+          </view>
+        </picker>
+      </view>
+
+      <!-- 活动说明 -->
+      <view class="input-group">
+        <label class="input-label">活动说明（选填）</label>
+        <textarea
+          class="input-field textarea-field"
+          placeholder="请输入活动说明、注意事项等"
+          value="{{form.description}}"
+          bindinput="onDescriptionInput"
+          maxlength="500"
+          auto-height
+        />
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="btn-primary submit-btn" bindtap="onSubmit">发布活动</button>
+  </view>
+</view>

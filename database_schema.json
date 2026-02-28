@@ -1,0 +1,244 @@
+{
+  "collections": [
+    {
+      "name": "activities",
+      "description": "活动表",
+      "fields": [
+        {
+          "name": "_id",
+          "type": "String",
+          "required": true,
+          "description": "活动ID（自动生成）"
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "required": true,
+          "description": "活动标题"
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "required": false,
+          "description": "活动说明"
+        },
+        {
+          "name": "startTime",
+          "type": "Number",
+          "required": true,
+          "description": "开始时间（时间戳毫秒）"
+        },
+        {
+          "name": "endTime",
+          "type": "Number",
+          "required": true,
+          "description": "结束时间（时间戳毫秒）"
+        },
+        {
+          "name": "deadline",
+          "type": "Number|null",
+          "required": false,
+          "description": "报名截止时间（时间戳毫秒）"
+        },
+        {
+          "name": "location",
+          "type": "String",
+          "required": true,
+          "description": "活动地点"
+        },
+        {
+          "name": "maxCount",
+          "type": "Number",
+          "required": true,
+          "description": "人数上限"
+        },
+        {
+          "name": "malePrice",
+          "type": "Number",
+          "required": true,
+          "description": "男士费用（元/人）"
+        },
+        {
+          "name": "femalePrice",
+          "type": "Number",
+          "required": true,
+          "description": "女士费用（元/人）"
+        },
+        {
+          "name": "creatorOpenId",
+          "type": "String",
+          "required": true,
+          "description": "发起人 OpenID"
+        },
+        {
+          "name": "status",
+          "type": "String",
+          "required": true,
+          "description": "活动状态（OPEN/FULL/DEADLINE/ENDED）",
+          "enum": ["OPEN", "FULL", "DEADLINE", "ENDED"]
+        },
+        {
+          "name": "createdAt",
+          "type": "Number",
+          "required": true,
+          "description": "创建时间（时间戳毫秒）"
+        },
+        {
+          "name": "updatedAt",
+          "type": "Number",
+          "required": true,
+          "description": "更新时间（时间戳毫秒）"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "status_startTime",
+          "fields": ["status", "startTime"],
+          "description": "复合索引，用于列表查询"
+        },
+        {
+          "name": "creatorOpenId",
+          "fields": ["creatorOpenId"],
+          "description": "单字段索引，用于查询用户创建的活动"
+        },
+        {
+          "name": "startTime",
+          "fields": ["startTime"],
+          "description": "单字段索引，用于按时间排序"
+        }
+      ],
+      "permissions": {
+        "read": true,
+        "write": false,
+        "description": "所有用户可读，仅创建者可写（建议通过云函数写入）"
+      }
+    },
+    {
+      "name": "signups",
+      "description": "报名记录表",
+      "fields": [
+        {
+          "name": "_id",
+          "type": "String",
+          "required": true,
+          "description": "报名ID（自动生成）"
+        },
+        {
+          "name": "activityId",
+          "type": "String",
+          "required": true,
+          "description": "关联的活动ID"
+        },
+        {
+          "name": "playerName",
+          "type": "String",
+          "required": true,
+          "description": "报名人姓名"
+        },
+        {
+          "name": "gender",
+          "type": "String",
+          "required": true,
+          "description": "性别（M/F）",
+          "enum": ["M", "F"]
+        },
+        {
+          "name": "status",
+          "type": "String",
+          "required": true,
+          "description": "状态（CONFIRMED/WAITLIST/CANCELED/REMOVED）",
+          "enum": ["CONFIRMED", "WAITLIST", "CANCELED", "REMOVED"]
+        },
+        {
+          "name": "waitlistNo",
+          "type": "Number|null",
+          "required": false,
+          "description": "候补序号（仅在候补状态时有值）"
+        },
+        {
+          "name": "remark",
+          "type": "String",
+          "required": false,
+          "description": "备注"
+        },
+        {
+          "name": "createdByOpenId",
+          "type": "String",
+          "required": true,
+          "description": "操作报名的 OpenID"
+        },
+        {
+          "name": "isProxy",
+          "type": "Boolean",
+          "required": false,
+          "description": "是否代报名"
+        },
+        {
+          "name": "createdByNick",
+          "type": "String",
+          "required": false,
+          "description": "代报名人昵称（可选）"
+        },
+        {
+          "name": "createdAt",
+          "type": "Number",
+          "required": true,
+          "description": "创建时间（时间戳毫秒）"
+        },
+        {
+          "name": "updatedAt",
+          "type": "Number",
+          "required": true,
+          "description": "更新时间（时间戳毫秒）"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "activityId_status_createdAt",
+          "fields": ["activityId", "status", "createdAt"],
+          "description": "复合索引，用于查询活动的报名列表"
+        },
+        {
+          "name": "activityId_playerName_gender",
+          "fields": ["activityId", "playerName", "gender"],
+          "description": "复合索引，用于查重"
+        },
+        {
+          "name": "activityId_waitlistNo",
+          "fields": ["activityId", "waitlistNo"],
+          "description": "复合索引，用于候补排序"
+        }
+      ],
+      "permissions": {
+        "read": true,
+        "write": false,
+        "description": "所有用户可读（报名列表公开可见），所有写操作通过云函数完成（前端不直接写）"
+      }
+    }
+  ],
+  "permissionSettings": {
+    "recommended": {
+      "name": "安全模式（推荐）",
+      "activities": {
+        "read": true,
+        "write": false
+      },
+      "signups": {
+        "read": true,
+        "write": false
+      },
+      "description": "所有写操作通过云函数完成，前端不直接操作数据库"
+    },
+    "custom": {
+      "name": "自定义权限（如需前端写入）",
+      "activities": {
+        "read": true,
+        "write": "doc.creatorOpenId == auth.openid"
+      },
+      "signups": {
+        "read": true,
+        "write": false
+      }
+    }
+  }
+}

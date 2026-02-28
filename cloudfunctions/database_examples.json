@@ -1,0 +1,163 @@
+{
+  "activities": {
+    "collection": "activities",
+    "description": "活动表 - 示例数据",
+    "example": {
+      "_id": "activity123456",
+      "title": "周日晚羽毛球活动",
+      "description": "欢迎参加每周羽毛球活动，请准时到达！\n\n注意事项：\n1. 自备球拍和水\n2. 穿运动鞋入场",
+      "startTime": 1735660800000,
+      "endTime": 1735671600000,
+      "deadline": 1735646400000,
+      "location": "体育中心羽毛球馆 3号场",
+      "maxCount": 12,
+      "malePrice": 30,
+      "femalePrice": 20,
+      "creatorOpenId": "oxxxxxxxxxxxxxxxxxx",
+      "status": "OPEN",
+      "createdAt": 1735574400000,
+      "updatedAt": 1735574400000
+    },
+    "fields_template": {
+      "_id": "String (自动生成)",
+      "title": "活动标题",
+      "description": "活动说明（可选）",
+      "startTime": 1735660800000,
+      "endTime": 1735671600000,
+      "deadline": 1735646400000,
+      "location": "活动地点",
+      "maxCount": 12,
+      "malePrice": 30.0,
+      "femalePrice": 20.0,
+      "creatorOpenId": "用户OpenID",
+      "status": "OPEN",
+      "createdAt": 1735574400000,
+      "updatedAt": 1735574400000
+    }
+  },
+
+  "signups": {
+    "collection": "signups",
+    "description": "报名记录表 - 示例数据",
+    "example_confirmed": {
+      "_id": "signup123456",
+      "activityId": "activity123456",
+      "playerName": "张三",
+      "gender": "M",
+      "status": "CONFIRMED",
+      "waitlistNo": null,
+      "remark": "第一次参加，请多关照",
+      "createdByOpenId": "oxxxxxxxxxxxxxxxxxx",
+      "isProxy": false,
+      "createdByNick": "",
+      "createdAt": 1735580000000,
+      "updatedAt": 1735580000000
+    },
+    "example_waitlist": {
+      "_id": "signup789012",
+      "activityId": "activity123456",
+      "playerName": "李四",
+      "gender": "F",
+      "status": "WAITLIST",
+      "waitlistNo": 1,
+      "remark": "",
+      "createdByOpenId": "oxxxxxxxxxxxxxxxxxx",
+      "isProxy": false,
+      "createdByNick": "",
+      "createdAt": 1735583600000,
+      "updatedAt": 1735583600000
+    },
+    "example_proxy": {
+      "_id": "signup345678",
+      "activityId": "activity123456",
+      "playerName": "王五",
+      "gender": "M",
+      "status": "CONFIRMED",
+      "waitlistNo": null,
+      "remark": "朋友推荐来的",
+      "createdByOpenId": "oxxxxxxxxxxxxxxxxxx",
+      "isProxy": true,
+      "createdByNick": "张三",
+      "createdAt": 1735587200000,
+      "updatedAt": 1735587200000
+    },
+    "fields_template": {
+      "_id": "String (自动生成)",
+      "activityId": "关联的活动ID",
+      "playerName": "报名人姓名",
+      "gender": "M",
+      "status": "CONFIRMED",
+      "waitlistNo": null,
+      "remark": "备注信息（可选）",
+      "createdByOpenId": "操作者OpenID",
+      "isProxy": false,
+      "createdByNick": "代报名人昵称（可选）",
+      "createdAt": 1735580000000,
+      "updatedAt": 1735580000000
+    }
+  },
+
+  "status_values": {
+    "activity_status": {
+      "OPEN": "报名中",
+      "FULL": "已满可候补",
+      "DEADLINE": "已截止",
+      "ENDED": "已结束"
+    },
+    "signup_status": {
+      "CONFIRMED": "已报名",
+      "WAITLIST": "候补中",
+      "CANCELED": "已取消",
+      "REMOVED": "已移除"
+    }
+  },
+
+  "cloud_function_usage": {
+    "activity_create": {
+      "function": "activity-create",
+      "description": "创建活动",
+      "input": {
+        "title": "周日晚羽毛球活动",
+        "description": "活动说明",
+        "startTime": 1735660800000,
+        "endTime": 1735671600000,
+        "deadline": 1735646400000,
+        "location": "体育中心羽毛球馆",
+        "maxCount": 12,
+        "malePrice": 30,
+        "femalePrice": 20
+      },
+      "output": {
+        "errCode": 0,
+        "data": {
+          "activityId": "activity123456"
+        }
+      }
+    },
+    "signup_create": {
+      "function": "signup-create",
+      "description": "报名/候补",
+      "input": {
+        "activityId": "activity123456",
+        "playerName": "张三",
+        "gender": "M",
+        "remark": "第一次参加",
+        "isProxy": false
+      },
+      "output_confirmed": {
+        "errCode": 0,
+        "data": {
+          "status": "CONFIRMED",
+          "waitlistNo": null
+        }
+      },
+      "output_waitlist": {
+        "errCode": 0,
+        "data": {
+          "status": "WAITLIST",
+          "waitlistNo": 1
+        }
+      }
+    }
+  }
+}
