@@ -2,6 +2,21 @@
 const cloud = require('../../utils/cloud');
 const util = require('../../utils/util');
 
+// 默认模板
+const DEFAULT_TEMPLATE = {
+  titles: ['周日晚羽毛球活动', '周五晚羽毛球活动', '周六下午羽毛球'],
+  locations: ['羽益羽毛球馆', '羽逸飞羽毛球馆'],
+  weekdays: [0, 3, 5, 6], // 默认周日、周三、周五、周六
+  defaultMaxCount: '10',
+  defaultMalePrice: '',
+  defaultFemalePrice: '',
+  defaultCourtFee: '',
+  defaultShuttlecockFee: ''
+};
+
+// 星期映射
+const WEEKDAY_MAP = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
 Page({
   data: {
     form: {
@@ -12,18 +27,103 @@ Page({
       location: '',
       maxCount: '',
       malePrice: '',
+      maleFeeType: 'free', // free, postpay, custom
       femalePrice: '',
+      femaleFeeType: 'free', // free, postpay, custom
+      courtFee: '',
+      shuttlecockFee: '',
       description: ''
     },
+    template: { ...DEFAULT_TEMPLATE },
     timeRange: [],
     startTimeIndex: [],
     endTimeIndex: [],
     deadlineIndex: [],
-    submitting: false
+    submitting: false,
+    // 预选项弹窗
+    showOptions: false,
+    optionsTitle: '',
+    optionsList: [],
+    currentFieldType: '', // 'title' 或 'location'
+    weekdayOptions: [] // 快捷星期选项
   },
 
   onLoad() {
     this.initTimeRange();
+    this.loadTemplate();
+  },
+
+  /**
+   * 加载模板数据
+   */
+  loadTemplate() {
+    try {
+      const saved = wx.getStorageSync('activity_template');
+      const template = saved ? { ...DEFAULT_TEMPLATE, ...saved } : { ...DEFAULT_TEMPLATE };
+      this.setData({ template });
+
+      // 计算星期快捷选项
+      const weekdayOptions = this.calculateWeekdayOptions(template.weekdays || []);
+      this.setData({ weekdayOptions });
+
+      // 应用默认值
+      const form = { ...this.data.form };
+      if (template.defaultMaxCount) {
+        form.maxCount = template.defaultMaxCount;
+      }
+      // 费用类型和费用：确保数据一致性
+      const maleFeeType = template.defaultMaleFeeType || 'free';
+      form.maleFeeType = maleFeeType;
+      form.malePrice = maleFeeType === 'custom' ? (template.defaultMalePrice || '') : '';
+
+      const femaleFeeType = template.defaultFemaleFeeType || 'free';
+      form.femaleFeeType = femaleFeeType;
+      form.femalePrice = femaleFeeType === 'custom' ? (template.defaultFemalePrice || '') : '';
+
+      if (template.defaultCourtFee) {
+        form.courtFee = template.defaultCourtFee;
+      }
+      if (template.defaultShuttlecockFee) {
+        form.shuttlecockFee = template.defaultShuttlecockFee;
+      }
+      this.setData({ form });
+    } catch (e) {
+      console.error('加载模板失败', e);
+    }
+  },
+
+  /**
+   * 计算星期快捷选项
+   */
+  calculateWeekdayOptions(weekdays) {
+    const now = new Date();
+    const options = [];
+
+    weekdays.forEach(day => {
+      // 计算当前星期几对应的日期
+      const currentDay = now.getDay();
+      let daysUntil = day - currentDay;
+      if (daysUntil <= 0) {
+        daysUntil += 7; // 下周
+      }
+
+      const targetDate = new Date(now);
+      targetDate.setDate(now.getDate() + daysUntil);
+
+      const month = targetDate.getMonth() + 1;
+      const date = targetDate.getDate();
+
+      // 计算dateIndex（在timeRange中的索引）
+      const dateIndex = Math.floor(daysUntil);
+
+      options.push({
+        day: day,
+        label: `${WEEKDAY_MAP[day]}(${month}/${date})`,
+        dateIndex: dateIndex
+      });
+    });
+
+    return options;
   },
 
   /**
@@ -98,6 +198,21 @@ Page({
     });
   },
 
+  /**
+   * 快捷选择开始时间（星期）
+   */
+  onQuickSelectStartTime(e) {
+    const { dateIndex } = e.currentTarget.dataset;
+    // 默认选择19:00作为开始时间
+    const timeIndex = 26; // 19:00
+
+    this.onStartTimeChange({
+      detail: {
+        value: [dateIndex, timeIndex]
+      }
+    });
+  },
+
   onEndTimeChange(e) {
     const [dateIndex, timeIndex] = e.detail.value;
     const timestamp = this.getTimestampFromIndex(dateIndex, timeIndex);
@@ -106,6 +221,21 @@ Page({
       endTimeIndex: e.detail.value,
       'form.endTime': timestamp,
       'form.endTimeDisplay': this.formatTimeDisplay(timestamp)
+    });
+  },
+
+  /**
+   * 快捷选择结束时间（星期）
+   */
+  onQuickSelectEndTime(e) {
+    const { dateIndex } = e.currentTarget.dataset;
+    // 默认选择21:00作为结束时间
+    const timeIndex = 30; // 21:00
+
+    this.onEndTimeChange({
+      detail: {
+        value: [dateIndex, timeIndex]
+      }
     });
   },
 
@@ -133,6 +263,40 @@ Page({
     });
   },
 
+  /**
+   * 选择男士费用类型
+   */
+  onSelectMaleFeeType(e) {
+    const type = e.currentTarget.dataset.type;
+    this.setData({
+      'form.maleFeeType': type,
+      'form.malePrice': type === 'custom' ? this.data.form.malePrice : ''
+    });
+  },
+
+  /**
+   * 选择女士费用类型
+   */
+  onSelectFemaleFeeType(e) {
+    const type = e.currentTarget.dataset.type;
+    this.setData({
+      'form.femaleFeeType': type,
+      'form.femalePrice': type === 'custom' ? this.data.form.femalePrice : ''
+    });
+  },
+
+  onCourtFeeInput(e) {
+    this.setData({
+      'form.courtFee': e.detail.value
+    });
+  },
+
+  onShuttlecockFeeInput(e) {
+    this.setData({
+      'form.shuttlecockFee': e.detail.value
+    });
+  },
+
   onDeadlineChange(e) {
     const [dateIndex, timeIndex] = e.detail.value;
     const timestamp = this.getTimestampFromIndex(dateIndex, timeIndex);
@@ -151,10 +315,82 @@ Page({
   },
 
   /**
+   * 显示标题选项
+   */
+  onShowTitleOptions() {
+    this.setData({
+      showOptions: true,
+      optionsTitle: '选择活动标题',
+      optionsList: this.data.template.titles || [],
+      currentFieldType: 'title'
+    });
+  },
+
+  /**
+   * 显示地点选项
+   */
+  onShowLocationOptions() {
+    this.setData({
+      showOptions: true,
+      optionsTitle: '选择活动地点',
+      optionsList: this.data.template.locations || [],
+      currentFieldType: 'location'
+    });
+  },
+
+  /**
+   * 选择选项
+   */
+  onSelectOption(e) {
+    const value = e.currentTarget.dataset.value;
+    const fieldType = this.data.currentFieldType;
+
+    if (fieldType === 'title') {
+      this.setData({
+        'form.title': value,
+        showOptions: false
+      });
+    } else if (fieldType === 'location') {
+      this.setData({
+        'form.location': value,
+        showOptions: false
+      });
+    }
+  },
+
+  /**
+   * 关闭选项弹窗
+   */
+  onCloseOptions() {
+    this.setData({
+      showOptions: false
+    });
+  },
+
+  /**
+   * 阻止冒泡
+   */
+  onStopPropagation() {
+    // 阻止点击事件冒泡
+  },
+
+  /**
+   * 跳转到设置页面
+   */
+  goToSettings() {
+    this.setData({
+      showOptions: false
+    });
+    wx.navigateTo({
+      url: '/pages/settings/template'
+    });
+  },
+
+  /**
    * 表单验证
    */
   validateForm() {
-    const { title, startTime, endTime, location, maxCount, malePrice, femalePrice } = this.data.form;
+    const { title, startTime, endTime, location, maxCount, malePrice, femalePrice, courtFee, shuttlecockFee, maleFeeType, femaleFeeType } = this.data.form;
 
     if (!title || title.trim().length === 0) {
       util.showToast('请输入活动标题');
@@ -186,13 +422,24 @@ Page({
       return false;
     }
 
-    if (!malePrice || malePrice < 0) {
+    // 费用验证：仅当费用类型为自定义时才验证金额
+    if (maleFeeType === 'custom' && (!malePrice || parseFloat(malePrice) < 0)) {
       util.showToast('请输入有效的男士费用');
       return false;
     }
 
-    if (!femalePrice || femalePrice < 0) {
+    if (femaleFeeType === 'custom' && (!femalePrice || parseFloat(femalePrice) < 0)) {
       util.showToast('请输入有效的女士费用');
+      return false;
+    }
+
+    if (courtFee && parseFloat(courtFee) < 0) {
+      util.showToast('场地费单价不能为负数');
+      return false;
+    }
+
+    if (shuttlecockFee && parseFloat(shuttlecockFee) < 0) {
+      util.showToast('羽毛球单价不能为负数');
       return false;
     }
 
@@ -213,7 +460,23 @@ Page({
     util.showLoading('发布中...');
 
     try {
-      const { title, startTime, endTime, deadline, location, maxCount, malePrice, femalePrice, description } = this.data.form;
+      const { title, startTime, endTime, deadline, location, maxCount, malePrice, maleFeeType, femalePrice, femaleFeeType, courtFee, shuttlecockFee, description } = this.data.form;
+
+      // 根据费用类型计算实际费用
+      let finalMalePrice = 0;
+      if (maleFeeType === 'custom') {
+        finalMalePrice = malePrice ? parseFloat(malePrice) : 0;
+      } else if (maleFeeType === 'postpay') {
+        finalMalePrice = -1; // 后付标记
+      }
+      // free 默认为 0
+
+      let finalFemalePrice = 0;
+      if (femaleFeeType === 'custom') {
+        finalFemalePrice = femalePrice ? parseFloat(femalePrice) : 0;
+      } else if (femaleFeeType === 'postpay') {
+        finalFemalePrice = -1; // 后付标记
+      }
 
       const data = {
         title: title.trim(),
@@ -222,10 +485,14 @@ Page({
         deadline: deadline || null,
         location: location.trim(),
         maxCount: parseInt(maxCount),
-        malePrice: parseFloat(malePrice),
-        femalePrice: parseFloat(femalePrice),
+        malePrice: finalMalePrice,
+        femalePrice: finalFemalePrice,
+        courtFee: courtFee ? parseFloat(courtFee) : 0,
+        shuttlecockFee: shuttlecockFee ? parseFloat(shuttlecockFee) : 0,
         description: description ? description.trim() : ''
       };
+
+      console.log('提交活动数据:', { maleFeeType, femaleFeeType, finalMalePrice, finalFemalePrice, data });
 
       const result = await cloud.createActivity(data);
 

@@ -16,7 +16,7 @@ exports.main = async (event, context) => {
   const openid = wxContext.OPENID;
 
   try {
-    const { activityId, playerName, gender, remark, isProxy = false } = event;
+    const { activityId, playerName, gender, remark, isProxy = false, createdByNick = '' } = event;
 
     // 参数校验
     if (!activityId || !playerName || !gender) {
@@ -136,9 +136,10 @@ exports.main = async (event, context) => {
         updatedAt: now
       };
 
-      // 如果是代报名，添加操作者昵称（可选）
+      // 如果是代报名，添加标记和代报名者昵称
       if (isProxy) {
         signupData.isProxy = true;
+        signupData.createdByNick = createdByNick || '';
       }
 
       await transaction.collection('signups').add({

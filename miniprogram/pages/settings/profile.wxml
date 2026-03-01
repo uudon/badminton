@@ -1,0 +1,50 @@
+<!--pages/settings/profile.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">个人信息</text>
+    <text class="subtitle">用于一键报名时自动填入</text>
+  </view>
+
+  <view class="card">
+    <view class="form-group">
+      <label class="form-label">姓名</label>
+      <input
+        class="form-input"
+        placeholder="请输入您的姓名"
+        value="{{name}}"
+        bindinput="onNameInput"
+        maxlength="10"
+      />
+    </view>
+
+    <view class="form-group">
+      <label class="form-label">性别</label>
+      <view class="gender-selector">
+        <view
+          class="gender-option {{gender === 'M' ? 'active' : ''}}"
+          bindtap="onSelectGender"
+          data-gender="M"
+        >
+          <text class="gender-icon">♂</text>
+          <text class="gender-text">男</text>
+        </view>
+        <view
+          class="gender-option {{gender === 'F' ? 'active' : ''}}"
+          bindtap="onSelectGender"
+          data-gender="F"
+        >
+          <text class="gender-icon">♀</text>
+          <text class="gender-text">女</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="tips">
+    <text class="tip-text">💡 设置后点击「一键报名」将自动填入您的信息</text>
+  </view>
+
+  <view class="action-buttons">
+    <button class="btn-primary" bindtap="onSave">保存</button>
+  </view>
+</view>

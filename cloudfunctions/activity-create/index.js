@@ -25,7 +25,9 @@ exports.main = async (event, context) => {
       location,
       maxCount,
       malePrice,
-      femalePrice
+      femalePrice,
+      courtFee,
+      shuttlecockFee
     } = event;
 
     // 参数校验
@@ -50,10 +52,26 @@ exports.main = async (event, context) => {
       };
     }
 
-    if (malePrice < 0 || femalePrice < 0) {
+    // 验证费用：0=免费, -1=后付, >0=自定义金额
+    if (malePrice < -1 || femalePrice < -1) {
       return {
         errCode: -1,
-        errMsg: '费用不能为负数'
+        errMsg: '费用值无效'
+      };
+    }
+
+    // 验证场地费和羽毛球费单价
+    if (courtFee < 0) {
+      return {
+        errCode: -1,
+        errMsg: '场地费单价不能为负数'
+      };
+    }
+
+    if (shuttlecockFee < 0) {
+      return {
+        errCode: -1,
+        errMsg: '羽毛球单价不能为负数'
       };
     }
 
@@ -71,6 +89,11 @@ exports.main = async (event, context) => {
         maxCount,
         malePrice,
         femalePrice,
+        courtFee: courtFee || 0,
+        shuttlecockFee: shuttlecockFee || 0,
+        // 实际使用量，由发起人在结算时填写
+        courtHoursUsed: 0,
+        shuttlecockCountUsed: 0,
         creatorOpenId: openid,
         status: 'OPEN',
         createdAt: now,

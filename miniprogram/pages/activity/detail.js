@@ -21,6 +21,7 @@ Page({
     modalTitle: '报名',
     isProxySignup: false,
     mainButtonText: '',
+    settleResult: null,  // 结算结果
     loading: true
   },
 
@@ -60,6 +61,9 @@ Page({
 
       const { activity, stats, confirmedList, waitlistList } = data;
 
+      // 调试：打印结算结果
+      console.log('结算结果:', activity.settleResult);
+
       // 格式化数据
       const activityStatus = util.getActivityStatus(activity, stats);
 
@@ -93,6 +97,7 @@ Page({
         deadlineDisplay: activity.deadline ? util.formatTimestamp(activity.deadline) : '',
         isCreator,
         mainButtonText: this.getMainButtonText(activityStatus),
+        settleResult: activity.settleResult || null,
         loading: false
       });
     } catch (error) {
@@ -118,6 +123,28 @@ Page({
       default:
         return '报名';
     }
+  },
+
+  /**
+   * 格式化费用显示
+   * 0 -> 免费
+   * -1 -> 后付
+   * 其他 -> 显示金额
+   */
+  formatFeeDisplay(price) {
+    if (price === 0) return '免费';
+    if (price === -1) return '后付';
+    return `${price}元`;
+  },
+
+  /**
+   * 格式化费用信息文本
+   */
+  getFeeText() {
+    const { malePrice, femalePrice } = this.data.activity;
+    const maleText = this.formatFeeDisplay(malePrice);
+    const femaleText = this.formatFeeDisplay(femalePrice);
+    return `费用：男${maleText} / 女${femaleText}`;
   },
 
   /**
@@ -177,8 +204,19 @@ Page({
    * 查看费用结算
    */
   onSettle() {
+    // 准备报名人员数据
+    const signups = this.data.confirmedList.map(item => ({
+      playerName: item.playerName,
+      gender: item.gender,
+      isProxy: item.isProxy || false,
+      createdByNick: item.createdByNick || ''
+    }));
+
+    // 将数据编码后传递
+    const signupData = encodeURIComponent(JSON.stringify(signups));
+
     wx.navigateTo({
-      url: `/pages/activity/settle?id=${this.data.activityId}`
+      url: `/pages/activity/settle?id=${this.data.activityId}&signups=${signupData}`
     });
   },
 
@@ -188,6 +226,17 @@ Page({
   async onSignupSubmit(e) {
     const { playerName, gender, remark } = e.detail;
 
+    // 获取当前用户昵称（代报名者）
+    let createdByNick = '';
+    if (this.data.isProxySignup) {
+      try {
+        const userInfo = wx.getStorageSync('user_info');
+        createdByNick = userInfo?.name || '';
+      } catch (e) {
+        console.error('获取用户信息失败', e);
+      }
+    }
+
     util.showLoading('提交中...');
 
     try {
@@ -196,7 +245,8 @@ Page({
         playerName,
         gender,
         remark,
-        isProxy: this.data.isProxySignup
+        isProxy: this.data.isProxySignup,
+        createdByNick  // 传递代报名者昵称
       });
 
       util.hideLoading();

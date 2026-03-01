@@ -15,5 +15,30 @@ App({
         traceUser: true,
       });
     }
+
+    // 获取用户 openid
+    this.getOpenid();
   },
+
+  getOpenid() {
+    const that = this;
+    // 先尝试从缓存获取
+    const openid = wx.getStorageSync('openid');
+    if (openid) {
+      that.globalData.openid = openid;
+      return;
+    }
+
+    // 调用云函数获取 openid
+    wx.cloud.callFunction({
+      name: 'login'
+    }).then(res => {
+      const openid = res.result.data.openid;
+      that.globalData.openid = openid;
+      wx.setStorageSync('openid', openid);
+      console.log('openid:', openid);
+    }).catch(err => {
+      console.error('获取 openid 失败', err);
+    });
+  }
 });

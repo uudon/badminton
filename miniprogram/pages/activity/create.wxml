@@ -7,13 +7,16 @@
       <!-- 活动标题 -->
       <view class="input-group">
         <label class="input-label input-required">活动标题</label>
-        <input
-          class="input-field"
-          placeholder="例如：周日晚羽毛球活动"
-          value="{{form.title}}"
-          bindinput="onTitleInput"
-          maxlength="50"
-        />
+        <view class="input-with-btn">
+          <input
+            class="input-field flex-input"
+            placeholder="请输入活动标题"
+            value="{{form.title}}"
+            bindinput="onTitleInput"
+            maxlength="50"
+          />
+          <button class="select-btn" bindtap="onShowTitleOptions">选择</button>
+        </view>
       </view>
 
       <!-- 开始时间 -->
@@ -29,6 +32,19 @@
             {{form.startTimeDisplay || '请选择开始时间'}}
           </view>
         </picker>
+        <!-- 快捷星期选择 -->
+        <view class="quick-weekdays" wx:if="{{weekdayOptions.length > 0}}">
+          <view
+            class="quick-weekday-item"
+            wx:for="{{weekdayOptions}}"
+            wx:key="day"
+            bindtap="onQuickSelectStartTime"
+            data-day="{{item.day}}"
+            data-date-index="{{item.dateIndex}}"
+          >
+            <text class="quick-weekday-text">{{item.label}}</text>
+          </view>
+        </view>
       </view>
 
       <!-- 结束时间 -->
@@ -44,18 +60,34 @@
             {{form.endTimeDisplay || '请选择结束时间'}}
           </view>
         </picker>
+        <!-- 快捷星期选择 -->
+        <view class="quick-weekdays" wx:if="{{weekdayOptions.length > 0}}">
+          <view
+            class="quick-weekday-item"
+            wx:for="{{weekdayOptions}}"
+            wx:key="day"
+            bindtap="onQuickSelectEndTime"
+            data-day="{{item.day}}"
+            data-date-index="{{item.dateIndex}}"
+          >
+            <text class="quick-weekday-text">{{item.label}}</text>
+          </view>
+        </view>
       </view>
 
       <!-- 地点 -->
       <view class="input-group">
         <label class="input-label input-required">活动地点</label>
-        <input
-          class="input-field"
-          placeholder="例如：体育馆羽毛球场"
-          value="{{form.location}}"
-          bindinput="onLocationInput"
-          maxlength="100"
-        />
+        <view class="input-with-btn">
+          <input
+            class="input-field flex-input"
+            placeholder="请输入活动地点"
+            value="{{form.location}}"
+            bindinput="onLocationInput"
+            maxlength="100"
+          />
+          <button class="select-btn" bindtap="onShowLocationOptions">选择</button>
+        </view>
       </view>
 
       <!-- 人数上限 -->
@@ -70,27 +102,104 @@
         />
       </view>
 
-      <!-- 男士价格 -->
+      <!-- 男士费用 -->
       <view class="input-group">
-        <label class="input-label input-required">男士费用（元/人）</label>
+        <label class="input-label">男士费用</label>
+        <view class="fee-selector">
+          <view
+            class="fee-option {{form.maleFeeType === 'free' ? 'active' : ''}}"
+            bindtap="onSelectMaleFeeType"
+            data-type="free"
+          >
+            <text class="fee-option-text">免费</text>
+          </view>
+          <view
+            class="fee-option {{form.maleFeeType === 'postpay' ? 'active' : ''}}"
+            bindtap="onSelectMaleFeeType"
+            data-type="postpay"
+          >
+            <text class="fee-option-text">后付</text>
+          </view>
+          <view
+            class="fee-option {{form.maleFeeType === 'custom' ? 'active' : ''}}"
+            bindtap="onSelectMaleFeeType"
+            data-type="custom"
+          >
+            <text class="fee-option-text">自定义</text>
+          </view>
+        </view>
         <input
-          class="input-field"
+          class="fee-input"
           type="digit"
-          placeholder="请输入男士费用"
+          placeholder="请输入费用"
           value="{{form.malePrice}}"
           bindinput="onMalePriceInput"
+          wx:if="{{form.maleFeeType === 'custom'}}"
         />
       </view>
 
-      <!-- 女士价格 -->
+      <!-- 女士费用 -->
       <view class="input-group">
-        <label class="input-label input-required">女士费用（元/人）</label>
+        <label class="input-label">女士费用</label>
+        <view class="fee-selector">
+          <view
+            class="fee-option {{form.femaleFeeType === 'free' ? 'active' : ''}}"
+            bindtap="onSelectFemaleFeeType"
+            data-type="free"
+          >
+            <text class="fee-option-text">免费</text>
+          </view>
+          <view
+            class="fee-option {{form.femaleFeeType === 'postpay' ? 'active' : ''}}"
+            bindtap="onSelectFemaleFeeType"
+            data-type="postpay"
+          >
+            <text class="fee-option-text">后付</text>
+          </view>
+          <view
+            class="fee-option {{form.femaleFeeType === 'custom' ? 'active' : ''}}"
+            bindtap="onSelectFemaleFeeType"
+            data-type="custom"
+          >
+            <text class="fee-option-text">自定义</text>
+          </view>
+        </view>
+        <input
+          class="fee-input"
+          type="digit"
+          placeholder="请输入费用"
+          value="{{form.femalePrice}}"
+          bindinput="onFemalePriceInput"
+          wx:if="{{form.femaleFeeType === 'custom'}}"
+        />
+      </view>
+
+      <!-- 分隔线 -->
+      <view class="divider">
+        <text class="divider-text">其他费用（选填）</text>
+      </view>
+
+      <!-- 场地费 -->
+      <view class="input-group">
+        <label class="input-label">场地费单价（元/小时，选填）</label>
         <input
           class="input-field"
           type="digit"
-          placeholder="请输入女士费用"
-          value="{{form.femalePrice}}"
-          bindinput="onFemalePriceInput"
+          placeholder="例如：50"
+          value="{{form.courtFee}}"
+          bindinput="onCourtFeeInput"
+        />
+      </view>
+
+      <!-- 羽毛球费 -->
+      <view class="input-group">
+        <label class="input-label">羽毛球单价（元/个，选填）</label>
+        <input
+          class="input-field"
+          type="digit"
+          placeholder="例如：15"
+          value="{{form.shuttlecockFee}}"
+          bindinput="onShuttlecockFeeInput"
         />
       </view>
 
@@ -125,5 +234,30 @@
 
     <!-- 提交按钮 -->
     <button class="btn-primary submit-btn" bindtap="onSubmit">发布活动</button>
+  </view>
+</view>
+
+<!-- 预选项弹窗 -->
+<view class="options-modal" wx:if="{{showOptions}}" bindtap="onCloseOptions">
+  <view class="options-content" catchtap="onStopPropagation">
+    <view class="options-header">
+      <text class="options-title">{{optionsTitle}}</text>
+      <text class="options-close" bindtap="onCloseOptions">×</text>
+    </view>
+    <scroll-view class="options-list" scroll-y>
+      <view
+        class="option-item"
+        wx:for="{{optionsList}}"
+        wx:key="index"
+        bindtap="onSelectOption"
+        data-value="{{item}}"
+      >
+        <text class="option-text">{{item}}</text>
+      </view>
+      <view class="option-empty" wx:if="{{optionsList.length === 0}}">
+        <text class="empty-text">暂无推荐项</text>
+        <text class="empty-hint" bindtap="goToSettings">去设置 →</text>
+      </view>
+    </scroll-view>
   </view>
 </view>

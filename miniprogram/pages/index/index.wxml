@@ -2,7 +2,20 @@
 <view class="container">
   <!-- 头部 -->
   <view class="header">
-    <text class="title">羽毛球报名</text>
+    <view class="header-left">
+      <text class="greeting">羽毛球活动</text>
+      <text class="subtitle" wx:if="{{userInfo.name}}">你好，{{userInfo.name}}</text>
+    </view>
+    <view class="header-btns">
+      <view class="icon-btn" bindtap="goToProfile">
+        <view class="icon-avatar">
+          <text class="avatar-text">{{userInfo.name ? userInfo.name.charAt(0) : 'U'}}</text>
+        </view>
+      </view>
+      <view class="icon-btn" bindtap="goToSettings">
+        <text class="setting-icon">⚙</text>
+      </view>
+    </view>
   </view>
 
   <!-- 活动列表 -->
@@ -14,45 +27,60 @@
       bindtap="goToDetail"
       data-id="{{item._id}}"
     >
-      <view class="card-header">
-        <text class="activity-title">{{item.title}}</text>
-        <view class="badge {{item.statusClass}}">{{item.statusText}}</view>
+      <view class="card-top">
+        <view class="card-left">
+          <view class="date-box">
+            <text class="date-month">{{item.month}}</text>
+            <text class="date-day">{{item.day}}</text>
+          </view>
+        </view>
+        <view class="card-main">
+          <view class="card-header">
+            <text class="activity-title">{{item.title}}</text>
+            <view class="status-dot {{item.statusClass}}"></view>
+          </view>
+          <view class="card-info">
+            <view class="info-item">
+              <text class="info-icon">🕐</text>
+              <text class="info-text">{{item.timeDisplay}}</text>
+            </view>
+            <view class="info-item">
+              <text class="info-icon">📍</text>
+              <text class="info-text">{{item.location}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="card-footer">
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{item.progress}}%"></view>
+        </view>
+        <view class="footer-info">
+          <text class="footer-text">{{item.confirmedCount}}/{{item.maxCount}}人</text>
+          <text class="status-tag {{item.statusClass}}">{{item.statusText}}</text>
+        </view>
       </view>
 
-      <view class="card-body">
-        <view class="info-row">
-          <text class="icon">🕐</text>
-          <text class="info-text">{{item.timeDisplay}}</text>
-        </view>
-
-        <view class="info-row">
-          <text class="icon">📍</text>
-          <text class="info-text">{{item.location}}</text>
-        </view>
-
-        <view class="stats-row">
-          <view class="stat-item">
-            <text class="stat-label">已报名</text>
-            <text class="stat-value">{{item.confirmedCount}}/{{item.maxCount}}</text>
-          </view>
-          <view class="stat-item" wx:if="{{item.waitlistCount > 0}}">
-            <text class="stat-label">候补</text>
-            <text class="stat-value waitlist">{{item.waitlistCount}}</text>
-          </view>
-        </view>
+      <!-- 删除按钮（仅发起人可见） -->
+      <view class="delete-btn" wx:if="{{item.isCreator}}" catchtap="onDeleteActivity" data-id="{{item._id}}" data-title="{{item.title}}">
+        <text class="delete-icon">×</text>
       </view>
     </view>
   </view>
 
   <!-- 空状态 -->
   <view class="empty-state" wx:else>
-    <view class="empty-icon">🏸</view>
-    <text class="empty-text">暂无活动</text>
-    <text class="empty-tip">点击右下角按钮发起新活动</text>
+    <view class="empty-illustration">
+      <view class="empty-circle"></view>
+      <text class="empty-icon">🏸</text>
+    </view>
+    <text class="empty-title">暂无活动</text>
+    <text class="empty-desc">发起新活动，邀球友一起打球</text>
   </view>
 
   <!-- 悬浮按钮 -->
   <view class="fab" bindtap="goToCreate">
     <text class="fab-icon">+</text>
+    <text class="fab-label">发活动</text>
   </view>
 </view>

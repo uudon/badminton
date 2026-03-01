@@ -1,0 +1,196 @@
+<!--pages/settings/template.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">活动模板设置</text>
+    <text class="subtitle">设置后创建活动时可以快速选择</text>
+  </view>
+
+  <view class="card">
+    <view class="section-title">推荐活动标题</view>
+    <view class="tag-list">
+      <view
+        class="tag-item"
+        wx:for="{{template.titles}}"
+        wx:key="index"
+      >
+        <text class="tag-text">{{item}}</text>
+        <text class="tag-remove" catchtap="onRemoveTitle" data-index="{{index}}">×</text>
+      </view>
+    </view>
+    <view class="add-row">
+      <input
+        class="add-input"
+        placeholder="添加推荐标题"
+        value="{{newTitle}}"
+        bindinput="onTitleInput"
+        maxlength="30"
+      />
+      <button class="btn-small" bindtap="onAddTitle">添加</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">推荐活动地点</view>
+    <view class="tag-list">
+      <view
+        class="tag-item"
+        wx:for="{{template.locations}}"
+        wx:key="index"
+      >
+        <text class="tag-text">{{item}}</text>
+        <text class="tag-remove" catchtap="onRemoveLocation" data-index="{{index}}">×</text>
+      </view>
+    </view>
+    <view class="add-row">
+      <input
+        class="add-input"
+        placeholder="添加推荐地点"
+        value="{{newLocation}}"
+        bindinput="onLocationInput"
+        maxlength="30"
+      />
+      <button class="btn-small" bindtap="onAddLocation">添加</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">常用活动星期</view>
+    <view class="weekday-grid">
+      <view
+        class="weekday-item {{item.active ? 'active' : ''}}"
+        wx:for="{{weekdayList}}"
+        wx:key="day"
+        bindtap="onToggleWeekday"
+        data-day="{{item.day}}"
+      >
+        <text class="weekday-text">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">默认人数上限</view>
+    <view class="default-row">
+      <text class="default-label">默认人数</text>
+      <input
+        class="default-input"
+        type="number"
+        placeholder="10"
+        value="{{template.defaultMaxCount}}"
+        bindinput="onMaxCountInput"
+      />
+      <text class="default-unit">人</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">默认费用</view>
+    <view class="fee-type-group">
+      <text class="fee-type-label">男士费用</text>
+      <view class="fee-type-selector">
+        <view
+          class="fee-type-option {{template.defaultMaleFeeType === 'free' ? 'active' : ''}}"
+          bindtap="onSelectMaleFeeType"
+          data-type="free"
+        >
+          <text class="fee-type-text">免费</text>
+        </view>
+        <view
+          class="fee-type-option {{template.defaultMaleFeeType === 'postpay' ? 'active' : ''}}"
+          bindtap="onSelectMaleFeeType"
+          data-type="postpay"
+        >
+          <text class="fee-type-text">后付</text>
+        </view>
+        <view
+          class="fee-type-option {{template.defaultMaleFeeType === 'custom' ? 'active' : ''}}"
+          bindtap="onSelectMaleFeeType"
+          data-type="custom"
+        >
+          <text class="fee-type-text">自定义</text>
+        </view>
+      </view>
+    </view>
+    <view class="fee-price-row" wx:if="{{template.defaultMaleFeeType === 'custom'}}">
+      <input
+        class="fee-price-input"
+        type="digit"
+        placeholder="男士费用金额"
+        value="{{template.defaultMalePrice}}"
+        bindinput="onMalePriceInput"
+      />
+      <text class="fee-price-unit">元/人</text>
+    </view>
+
+    <view class="fee-type-group">
+      <text class="fee-type-label">女士费用</text>
+      <view class="fee-type-selector">
+        <view
+          class="fee-type-option {{template.defaultFemaleFeeType === 'free' ? 'active' : ''}}"
+          bindtap="onSelectFemaleFeeType"
+          data-type="free"
+        >
+          <text class="fee-type-text">免费</text>
+        </view>
+        <view
+          class="fee-type-option {{template.defaultFemaleFeeType === 'postpay' ? 'active' : ''}}"
+          bindtap="onSelectFemaleFeeType"
+          data-type="postpay"
+        >
+          <text class="fee-type-text">后付</text>
+        </view>
+        <view
+          class="fee-type-option {{template.defaultFemaleFeeType === 'custom' ? 'active' : ''}}"
+          bindtap="onSelectFemaleFeeType"
+          data-type="custom"
+        >
+          <text class="fee-type-text">自定义</text>
+        </view>
+      </view>
+    </view>
+    <view class="fee-price-row" wx:if="{{template.defaultFemaleFeeType === 'custom'}}">
+      <input
+        class="fee-price-input"
+        type="digit"
+        placeholder="女士费用金额"
+        value="{{template.defaultFemalePrice}}"
+        bindinput="onFemalePriceInput"
+      />
+      <text class="fee-price-unit">元/人</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">默认单价（选填）</view>
+    <view class="default-row">
+      <text class="default-label">场地费</text>
+      <input
+        class="default-input"
+        type="digit"
+        placeholder="例如：50"
+        value="{{template.defaultCourtFee}}"
+        bindinput="onCourtFeeInput"
+      />
+      <text class="default-unit">元/小时</text>
+    </view>
+    <view class="default-row">
+      <text class="default-label">羽毛球</text>
+      <input
+        class="default-input"
+        type="digit"
+        placeholder="例如：15"
+        value="{{template.defaultShuttlecockFee}}"
+        bindinput="onShuttlecockFeeInput"
+      />
+      <text class="default-unit">元/个</text>
+    </view>
+  </view>
+
+  <view class="tips">
+    <text class="tip-text">💡 这些设置将保存到本地，创建活动时可快速选择</text>
+  </view>
+
+  <view class="action-buttons">
+    <button class="btn-primary" bindtap="onSave">保存设置</button>
+  </view>
+</view>

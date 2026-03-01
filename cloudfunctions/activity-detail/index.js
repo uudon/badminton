@@ -36,6 +36,12 @@ exports.main = async (event, context) => {
 
     const activity = activityResult.data;
 
+    // 确保费用字段有默认值（兼容旧数据）
+    activity.courtFee = activity.courtFee || 0;
+    activity.shuttlecockFee = activity.shuttlecockFee || 0;
+    activity.courtHoursUsed = activity.courtHoursUsed || 0;
+    activity.shuttlecockCountUsed = activity.shuttlecockCountUsed || 0;
+
     // 获取已报名列表
     const confirmedResult = await db.collection('signups')
       .where({

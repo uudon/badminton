@@ -1,0 +1,131 @@
+/* pages/settings/profile.wxss */
+.container {
+  min-height: 100vh;
+  background: #F7F8FA;
+  padding-bottom: 40rpx;
+}
+
+.header {
+  padding: 60rpx 32rpx 32rpx;
+  background: #fff;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  display: block;
+}
+
+.subtitle {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-top: 8rpx;
+}
+
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin: 24rpx 32rpx;
+  box-shadow: 0 2rpx 20rpx rgba(0, 0, 0, 0.04);
+}
+
+.form-group {
+  margin-bottom: 32rpx;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.form-input {
+  width: 100%;
+  min-height: 88rpx;
+  padding: 16rpx 20rpx;
+  background: #F7F8FA;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: #1A1A1A;
+  box-sizing: border-box;
+}
+
+.gender-selector {
+  display: flex;
+  gap: 24rpx;
+}
+
+.gender-option {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32rpx 20rpx;
+  background: #F7F8FA;
+  border-radius: 20rpx;
+  transition: all 0.3s;
+}
+
+.gender-option.active {
+  background: #F0F4FF;
+}
+
+.gender-icon {
+  font-size: 56rpx;
+  margin-bottom: 8rpx;
+  opacity: 0.5;
+}
+
+.gender-option.active .gender-icon {
+  opacity: 1;
+}
+
+.gender-text {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.gender-option.active .gender-text {
+  color: #6B8EFF;
+  font-weight: 600;
+}
+
+.tips {
+  padding: 0 32rpx;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: #999;
+  line-height: 1.6;
+  display: block;
+}
+
+.action-buttons {
+  padding: 32rpx;
+}
+
+.action-buttons button {
+  width: 100%;
+  height: 96rpx;
+  font-size: 30rpx;
+  background: linear-gradient(135deg, #1A1A1A 0%, #333 100%);
+  color: #fff;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-buttons button::after {
+  border: none;
+}

@@ -1,0 +1,267 @@
+/* pages/settings/template.wxss */
+.container {
+  min-height: 100vh;
+  background: #F7F8FA;
+  padding-bottom: 40rpx;
+}
+
+.header {
+  padding: 60rpx 32rpx 32rpx;
+  background: #fff;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  display: block;
+}
+
+.subtitle {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-top: 8rpx;
+}
+
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin: 0 32rpx 24rpx;
+  box-shadow: 0 2rpx 20rpx rgba(0, 0, 0, 0.04);
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin-bottom: 20rpx;
+}
+
+/* 星期选择器 */
+.weekday-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.weekday-item {
+  width: 88rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F7F8FA;
+  border-radius: 16rpx;
+}
+
+.weekday-item.active {
+  background: #F0F4FF;
+}
+
+.weekday-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.weekday-item.active .weekday-text {
+  color: #6B8EFF;
+  font-weight: 600;
+}
+
+/* 标签列表 */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.tag-item {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 16rpx;
+  background: #F0F4FF;
+  border-radius: 20rpx;
+}
+
+.tag-text {
+  font-size: 24rpx;
+  color: #6B8EFF;
+}
+
+.tag-remove {
+  font-size: 32rpx;
+  color: #999;
+  margin-left: 8rpx;
+  width: 28rpx;
+  height: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tag-remove:active {
+  color: #FF4757;
+}
+
+/* 添加行 */
+.add-row {
+  display: flex;
+  gap: 16rpx;
+  align-items: center;
+}
+
+.add-input {
+  flex: 1;
+  min-height: 64rpx;
+  padding: 12rpx 20rpx;
+  background: #F7F8FA;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+}
+
+.btn-small {
+  padding: 12rpx 28rpx;
+  font-size: 24rpx;
+  background: #6B8EFF;
+  color: #fff;
+  border-radius: 16rpx;
+}
+
+.btn-small::after {
+  border: none;
+}
+
+.btn-small:active {
+  opacity: 0.8;
+}
+
+/* 默认值行 */
+.default-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.default-row:last-child {
+  margin-bottom: 0;
+}
+
+/* 费用类型选择器 */
+.fee-type-group {
+  margin-bottom: 32rpx;
+}
+
+.fee-type-label {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.fee-type-selector {
+  display: flex;
+  gap: 12rpx;
+}
+
+.fee-type-option {
+  flex: 1;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F7F8FA;
+  border-radius: 16rpx;
+}
+
+.fee-type-option.active {
+  background: #F0F4FF;
+}
+
+.fee-type-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.fee-type-option.active .fee-type-text {
+  color: #6B8EFF;
+  font-weight: 600;
+}
+
+.fee-price-row {
+  display: flex;
+  align-items: center;
+  margin-top: 16rpx;
+}
+
+.fee-price-input {
+  flex: 1;
+  min-height: 64rpx;
+  padding: 12rpx 20rpx;
+  background: #F7F8FA;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+}
+
+.fee-price-unit {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 12rpx;
+}
+
+.default-label {
+  font-size: 26rpx;
+  color: #666;
+  width: 160rpx;
+  flex-shrink: 0;
+}
+
+.default-input {
+  flex: 1;
+  min-height: 64rpx;
+  padding: 12rpx 20rpx;
+  background: #F7F8FA;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  text-align: right;
+}
+
+.default-unit {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}
+
+.tips {
+  padding: 0 32rpx;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: #999;
+  line-height: 1.6;
+  display: block;
+}
+
+.action-buttons {
+  padding: 32rpx;
+}
+
+.action-buttons button {
+  width: 100%;
+  height: 96rpx;
+  font-size: 30rpx;
+  background: linear-gradient(135deg, #1A1A1A 0%, #333 100%);
+  color: #fff;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-buttons button::after {
+  border: none;
+}

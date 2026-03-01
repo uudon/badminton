@@ -1,89 +1,283 @@
 <!--pages/activity/settle.wxml-->
-<view class="container" wx:if="{{!loading}}">
+<view class="page">
   <!-- 标题栏 -->
   <view class="header">
-    <text class="title">费用结算</text>
-    <text class="subtitle">{{activity.title}}</text>
+    <text class="title">羽毛球费用计算器</text>
   </view>
 
-  <!-- 统计汇总 -->
-  <view class="card summary-card">
-    <view class="summary-row">
-      <text class="summary-label">报名人数</text>
-      <text class="summary-value">{{stats.confirmedCount}}人</text>
-    </view>
-    <view class="summary-row">
-      <text class="summary-label">总费用</text>
-      <text class="summary-value amount">¥{{stats.totalAmount}}</text>
-    </view>
-    <view class="summary-row">
-      <text class="summary-label">代报人数</text>
-      <text class="summary-value">{{proxyCount}}人</text>
-    </view>
+  <!-- 日期选择 -->
+  <view class="section">
+    <view class="section-label">活动日期</view>
+    <picker
+      class="picker"
+      mode="selector"
+      range="{{dateRange}}"
+      value="{{activityDate}}"
+      bindchange="onDateChange"
+    >
+      <view class="picker-box">
+        <text class="picker-value">{{activityDateDisplay || '请选择日期'}}</text>
+        <text class="picker-icon">▼</text>
+      </view>
+    </picker>
   </view>
 
-  <!-- 结算明细 -->
-  <view class="card">
-    <view class="section-title">结算明细</view>
+  <!-- 费用输入 -->
+  <view class="section">
+    <view class="section-label">费用</view>
 
-    <!-- 按付款人分组 -->
-    <view class="settler-list">
-      <view
-        class="settler-item"
-        wx:for="{{settleList}}"
-        wx:key="_id"
-      >
-        <view class="settler-header">
-          <view class="settler-info">
-            <text class="settler-name">{{item.name}}</text>
-            <text class="settler-tag" wx:if="{{item.isProxy}}">代{{item.proxyCount}}人</text>
-            <text class="settler-tag creator" wx:if="{{item.isCreator}}">发起人</text>
-          </view>
-          <text class="settler-total">¥{{item.total}}</text>
-        </view>
+    <!-- 场地费 -->
+    <view class="input-group">
+      <text class="input-label">场地费</text>
+      <input
+        class="input"
+        type="digit"
+        placeholder="0"
+        value="{{courtFee}}"
+        bindinput="onCourtFeeInput"
+      />
+      <text class="input-suffix">元</text>
+    </view>
 
-        <!-- 费用明细 -->
-        <view class="fee-details">
-          <view
-            class="fee-item"
-            wx:for="{{item.details}}"
-            wx:for-item="detail"
-            wx:key="index"
-          >
-            <text class="fee-name">{{detail.name}}</text>
-            <text class="fee-fee">¥{{detail.fee}}</text>
-            <text class="fee-gender">{{detail.gender === 'M' ? '男' : '女'}}</text>
-            <text class="fee-mark" wx:if="{{detail.isSelf}}">本人</text>
-            <text class="fee-mark proxy" wx:else>代报</text>
-          </view>
-        </view>
-
-        <!-- 小计 -->
-        <view class="settler-footer">
-          <text class="footer-label">小计</text>
-          <text class="footer-value">¥{{item.total}}</text>
+    <!-- 球费 -->
+    <view class="ball-section">
+      <view class="ball-header">
+        <text class="ball-title">球费</text>
+        <text class="add-link" bindtap="addBallFee">+添加</text>
+      </view>
+      <view class="ball-list">
+        <view
+          class="ball-item"
+          wx:for="{{ballFeeList}}"
+          wx:key="index"
+        >
+          <input
+            class="ball-name"
+            placeholder="球名"
+            value="{{item.name}}"
+            bindinput="onBallNameInput"
+            data-index="{{index}}"
+          />
+          <input
+            class="ball-price"
+            type="digit"
+            placeholder="球价/筒"
+            value="{{item.price}}"
+            bindinput="onBallPriceInput"
+            data-index="{{index}}"
+          />
+          <input
+            class="ball-count"
+            type="number"
+            placeholder="个数"
+            value="{{item.count}}"
+            bindinput="onBallCountInput"
+            data-index="{{index}}"
+          />
+          <text class="ball-unit">个</text>
+          <text class="ball-del" bindtap="removeBallFee" data-index="{{index}}" wx:if="{{ballFeeList.length > 1}}">×</text>
         </view>
       </view>
     </view>
 
-    <!-- 空状态 -->
-    <view class="empty-state" wx:if="{{settleList.length === 0}}">
-      <text class="empty-text">暂无报名数据</text>
+    <!-- 其他费用 -->
+    <view class="other-toggle" bindtap="toggleOtherFee">
+      <text>其他费用（饮料、停车等）</text>
+      <text class="toggle-icon">{{showOtherFee ? '▲' : '▼'}}</text>
+    </view>
+    <view class="other-list" wx:if="{{showOtherFee}}">
+      <view
+        class="other-item"
+        wx:for="{{otherFeeList}}"
+        wx:for-item="other"
+        wx:key="index"
+      >
+        <input
+          class="other-name"
+          placeholder="名称"
+          value="{{other.name}}"
+          bindinput="onOtherNameInput"
+          data-index="{{index}}"
+        />
+        <input
+          class="other-amount"
+          type="digit"
+          placeholder="金额"
+          value="{{other.amount}}"
+          bindinput="onOtherAmountInput"
+          data-index="{{index}}"
+        />
+        <text class="other-unit">元</text>
+        <text class="other-del" bindtap="removeOtherFee" data-index="{{index}}">×</text>
+      </view>
+      <text class="add-link-inline" bindtap="addOtherFee">+ 添加费用项</text>
     </view>
   </view>
 
-  <!-- 底部说明 -->
-  <view class="tips">
-    <text class="tip-text">💡 代报说明：代报人的费用包含被代报人的费用</text>
+  <!-- 人数 -->
+  <view class="section">
+    <view class="section-label">人数</view>
+    <view class="auto-fill-tip" wx:if="{{fromActivity && signupList.length > 0}}">
+      <text class="tip-icon">ℹ</text>
+      <text class="tip-text">已根据已报名人员自动填入人数，可手动修改</text>
+    </view>
+    <view class="count-row">
+      <view class="count-item">
+        <text class="count-label male">男生</text>
+        <input
+          class="count-input"
+          type="number"
+          placeholder="0"
+          value="{{maleCount}}"
+          bindinput="onMaleCountInput"
+        />
+        <text class="count-unit">人</text>
+      </view>
+      <view class="count-item">
+        <text class="count-label female">女生</text>
+        <input
+          class="count-input"
+          type="number"
+          placeholder="0"
+          value="{{femaleCount}}"
+          bindinput="onFemaleCountInput"
+        />
+        <text class="count-unit">人</text>
+      </view>
+    </view>
   </view>
 
-  <!-- 操作按钮 -->
-  <view class="action-buttons">
-    <button class="btn-outline" bindtap="goBack">返回详情</button>
-    <button class="btn-primary" bindtap="onShare">分享结算单</button>
+  <!-- 女生优惠 -->
+  <view class="section">
+    <view class="section-label">女生优惠</view>
+    <picker
+      class="picker"
+      mode="selector"
+      range="{{['不优惠', '优惠5元', '优惠10元', '自定义']}}"
+      value="{{femaleDiscountType === 'none' ? 0 : femaleDiscountType === 'five' ? 1 : femaleDiscountType === 'ten' ? 2 : 3}}"
+      bindchange="onDiscountTypeChange"
+    >
+      <view class="picker-box small">
+        <text class="picker-value">
+          {{femaleDiscountType === 'none' ? '不优惠' : femaleDiscountType === 'five' ? '优惠5元' : femaleDiscountType === 'ten' ? '优惠10元' : '自定义'}}
+        </text>
+        <text class="picker-icon">▼</text>
+      </view>
+    </picker>
+    <view class="discount-input" wx:if="{{femaleDiscountType === 'custom'}}">
+      <input
+        class="input"
+        type="digit"
+        placeholder="优惠金额"
+        value="{{femaleDiscountValue}}"
+        bindinput="onDiscountValueInput"
+      />
+      <text class="input-suffix">元</text>
+    </view>
   </view>
-</view>
 
-<view class="loading-container" wx:if="{{loading}}">
-  <text>加载中...</text>
+  <!-- 按钮 -->
+  <view class="btn-row">
+    <button class="btn btn-reset" bindtap="onReset">重置</button>
+    <button class="btn btn-calc" bindtap="onCalculate">立即计算</button>
+  </view>
+
+  <!-- 计算结果 -->
+  <view class="result" wx:if="{{showResult && result}}">
+    <view class="result-header">
+      <text class="result-title">计算结果</text>
+      <text class="result-close" bindtap="hideResult">✕</text>
+    </view>
+
+    <!-- 费用明细 -->
+    <view class="result-detail">
+      <view class="detail-row" wx:if="{{result.courtFee > 0}}">
+        <text class="detail-name">场地费</text>
+        <text class="detail-value">¥{{result.courtFee}}</text>
+      </view>
+      <view class="detail-row" wx:for="{{result.ballFeeDetails}}" wx:key="name">
+        <text class="detail-name">{{item.name}}(¥{{item.pricePerBall}}/个×{{item.count}})</text>
+        <text class="detail-value">¥{{item.subtotal}}</text>
+      </view>
+      <view class="detail-row" wx:for="{{result.otherFeeDetails}}" wx:for-item="other" wx:key="name" wx:for-index="idx">
+        <text class="detail-name">{{other.name}}</text>
+        <text class="detail-value">¥{{other.amount}}</text>
+      </view>
+      <view class="detail-row total">
+        <text class="detail-name">合计</text>
+        <text class="detail-value">¥{{result.totalFee}}</text>
+      </view>
+    </view>
+
+    <!-- 男女费用 -->
+    <view class="split-section">
+      <view class="split-card male">
+        <text class="split-title">男生</text>
+        <text class="split-fee">¥{{result.maleFeePerPerson}}</text>
+        <text class="split-count">{{result.maleCount}}人</text>
+        <text class="split-total">小计 ¥{{result.maleTotal}}</text>
+      </view>
+      <view class="split-card female">
+        <text class="split-title">女生</text>
+        <text class="split-fee">¥{{result.femaleFeePerPerson}}</text>
+        <text class="split-count">{{result.femaleCount}}人</text>
+        <text class="split-total">小计 ¥{{result.femaleTotal}}</text>
+        <text class="split-discount" wx:if="{{femaleDiscountType !== 'none'}}">
+          {{femaleDiscountType === 'five' ? '优惠5元' : femaleDiscountType === 'ten' ? '优惠10元' : '优惠' + result.femaleDiscountValue + '元'}}
+        </text>
+      </view>
+    </view>
+
+    <!-- 每人明细 -->
+    <view class="person-list">
+      <text class="person-title">每人明细</text>
+      <view class="person-tags">
+        <view
+          class="person-tag {{item.gender === 'M' ? 'male' : 'female'}}"
+          wx:for="{{result.details}}"
+          wx:key="index"
+        >
+          <text>{{item.name}}</text>
+          <text class="tag-fee">¥{{item.fee}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 详细支付 -->
+    <view class="payment-detail-section" wx:if="{{result.paymentDetails && result.paymentDetails.length > 0}}">
+      <text class="payment-title">详细支付</text>
+      <view class="payment-list">
+        <view
+          class="payment-card"
+          wx:for="{{result.paymentDetails}}"
+          wx:key="payer"
+        >
+          <view class="payment-header">
+            <text class="payment-payer">{{item.payer}}</text>
+            <text class="payment-total">¥{{item.totalFee}}</text>
+          </view>
+          <view class="payment-items">
+            <view
+              class="payment-item"
+              wx:for="{{item.items}}"
+              wx:for-item="payment"
+              wx:key="name"
+            >
+              <text class="payment-name">{{payment.name}}</text>
+              <view class="payment-info">
+                <text class="payment-fee">¥{{payment.fee}}</text>
+                <text class="payment-tag" wx:if="{{payment.isProxy}}">代付</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 确定费用按钮 -->
+    <button class="btn-confirm" bindtap="onConfirmFee">确定费用</button>
+  </view>
+
+  <!-- 提示 -->
+  <view class="tip">数据自动保存</view>
 </view>

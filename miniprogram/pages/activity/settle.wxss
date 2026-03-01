@@ -1,211 +1,661 @@
 /* pages/activity/settle.wxss */
+.page {
+  min-height: 100vh;
+  background: #F7F8FA;
+  padding-bottom: 60rpx;
+}
+
+/* 标题栏 */
 .header {
-  padding: 40rpx 24rpx;
-  background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+  background: #fff;
+  padding: 40rpx 32rpx 32rpx;
 }
 
 .title {
-  font-size: 48rpx;
-  font-weight: bold;
-  color: #fff;
-  display: block;
-  margin-bottom: 8rpx;
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #1A1A1A;
 }
 
-.subtitle {
-  font-size: 26rpx;
-  color: rgba(255, 255, 255, 0.9);
-  display: block;
-}
-
-.summary-card {
+/* 区域 */
+.section {
+  background: #fff;
+  margin: 0 32rpx 24rpx;
+  border-radius: 24rpx;
   padding: 32rpx;
-  margin: 24rpx;
-  margin-top: -40rpx;
-  position: relative;
-  z-index: 10;
 }
 
-.summary-row {
+.section-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin-bottom: 20rpx;
+}
+
+/* 选择器 */
+.picker {
+  margin-bottom: 20rpx;
+}
+
+.picker-box {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16rpx 0;
-  border-bottom: 1rpx solid #F0F0F0;
+  height: 80rpx;
+  padding: 0 24rpx;
+  background: #F7F8FA;
+  border-radius: 16rpx;
 }
 
-.summary-row:last-child {
-  border-bottom: none;
+.picker-box.small {
+  height: 72rpx;
 }
 
-.summary-label {
+.picker-value {
+  font-size: 28rpx;
+  color: #1A1A1A;
+}
+
+.picker-icon {
+  font-size: 20rpx;
+  color: #999;
+}
+
+/* 输入组 */
+.input-group {
+  display: flex;
+  align-items: center;
+  height: 80rpx;
+  padding: 0 24rpx;
+  background: #F7F8FA;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.input-label {
   font-size: 28rpx;
   color: #666;
+  width: 100rpx;
 }
 
-.summary-value {
-  font-size: 32rpx;
-  font-weight: 600;
-  color: #333;
-}
-
-.summary-value.amount {
-  font-size: 48rpx;
-  color: #E53935;
-  font-weight: bold;
-}
-
-.section-title {
-  font-size: 32rpx;
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 24rpx;
-  padding-bottom: 16rpx;
-  border-bottom: 2rpx solid #4A90E2;
-}
-
-.settler-list {
-  display: flex;
-  flex-direction: column;
-  gap: 24rpx;
-}
-
-.settler-item {
-  background: #FAFAFA;
-  border-radius: 12rpx;
-  padding: 24rpx;
-  border: 1rpx solid #E0E0E0;
-}
-
-.settler-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16rpx;
-  padding-bottom: 16rpx;
-  border-bottom: 1rpx solid #E0E0E0;
-}
-
-.settler-info {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-}
-
-.settler-name {
-  font-size: 32rpx;
-  font-weight: 600;
-  color: #333;
-}
-
-.settler-tag {
-  font-size: 22rpx;
-  padding: 4rpx 12rpx;
-  border-radius: 4rpx;
-  background: #FFF3E0;
-  color: #FB8C00;
-}
-
-.settler-tag.creator {
-  background: #E8F5E9;
-  color: #43A047;
-}
-
-.settler-total {
-  font-size: 36rpx;
-  font-weight: bold;
-  color: #E53935;
-}
-
-.fee-details {
-  display: flex;
-  flex-direction: column;
-  gap: 12rpx;
-  margin-bottom: 16rpx;
-}
-
-.fee-item {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-  padding: 12rpx 16rpx;
-  background: #fff;
-  border-radius: 8rpx;
-}
-
-.fee-name {
+.input {
   flex: 1;
+  height: 80rpx;
+  padding: 0 16rpx;
+  background: transparent;
   font-size: 28rpx;
-  color: #333;
-}
-
-.fee-fee {
-  font-size: 28rpx;
-  font-weight: 600;
-  color: #E53935;
-  min-width: 80rpx;
+  color: #1A1A1A;
   text-align: right;
 }
 
-.fee-gender {
-  font-size: 22rpx;
-  padding: 2rpx 8rpx;
-  border-radius: 4rpx;
-  background: #F0F0F0;
+.input-suffix {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 12rpx;
+}
+
+/* 球费 */
+.ball-section {
+  margin-top: 20rpx;
+}
+
+.ball-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.ball-title {
+  font-size: 26rpx;
   color: #666;
 }
 
-.fee-mark {
-  font-size: 22rpx;
-  padding: 2rpx 8rpx;
-  border-radius: 4rpx;
-  background: #E3F2FD;
-  color: #4A90E2;
+.add-link {
+  font-size: 24rpx;
+  color: #6B8EFF;
 }
 
-.fee-mark.proxy {
-  background: #FFF3E0;
-  color: #FB8C00;
-}
-
-.settler-footer {
+.ball-list {
   display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 16rpx;
-  padding-top: 12rpx;
-  border-top: 1rpx dashed #E0E0E0;
+  flex-direction: column;
+  gap: 12rpx;
 }
 
-.footer-label {
-  font-size: 26rpx;
+.ball-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx 16rpx;
+  background: #F7F8FA;
+  border-radius: 16rpx;
+}
+
+.ball-name {
+  width: 100rpx;
+  height: 56rpx;
+  padding: 0 12rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+}
+
+.ball-price {
+  width: 110rpx;
+  height: 56rpx;
+  padding: 0 12rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  text-align: center;
+}
+
+.ball-count {
+  width: 80rpx;
+  height: 56rpx;
+  padding: 0 12rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  text-align: center;
+}
+
+.ball-unit {
+  font-size: 22rpx;
   color: #999;
 }
 
-.footer-value {
-  font-size: 32rpx;
-  font-weight: bold;
-  color: #E53935;
+.ball-del {
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 32rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #999;
+  background: #fff;
+  border-radius: 50%;
+  margin-left: auto;
 }
 
-.tips {
-  padding: 24rpx;
+/* 其他费用 */
+.other-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 72rpx;
+  padding: 0 24rpx;
+  margin-top: 20rpx;
+  background: #F7F8FA;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.toggle-icon {
+  font-size: 20rpx;
+  color: #999;
+}
+
+.other-list {
+  margin-top: 16rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.other-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 10rpx 16rpx;
+  background: #F7F8FA;
+  border-radius: 16rpx;
+}
+
+.other-name {
+  flex: 1;
+  height: 52rpx;
+  padding: 0 12rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+}
+
+.other-amount {
+  width: 100rpx;
+  height: 52rpx;
+  padding: 0 12rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  text-align: right;
+}
+
+.other-unit {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.other-del {
+  width: 32rpx;
+  height: 32rpx;
+  line-height: 28rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #999;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.add-link-inline {
+  display: block;
+  text-align: center;
+  padding: 12rpx;
+  font-size: 24rpx;
+  color: #6B8EFF;
+}
+
+/* 人数 */
+.count-row {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+/* 自动填入提示 */
+.auto-fill-tip {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx 16rpx;
+  background: #F0F4FF;
+  border-radius: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.tip-icon {
+  font-size: 24rpx;
+  color: #6B8EFF;
+  width: 28rpx;
+  height: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 50%;
 }
 
 .tip-text {
+  font-size: 22rpx;
+  color: #6B8EFF;
+}
+
+.count-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80rpx;
+  padding: 0 16rpx;
+  background: #F7F8FA;
+  border-radius: 16rpx;
+}
+
+.count-label {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+
+.count-label.male {
+  color: #6B8EFF;
+}
+
+.count-label.female {
+  color: #FF9EB3;
+}
+
+.count-input {
+  flex: 1;
+  height: 80rpx;
+  padding: 0 12rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  text-align: center;
+}
+
+.count-unit {
   font-size: 24rpx;
   color: #999;
-  line-height: 1.6;
+  margin-left: 8rpx;
+}
+
+/* 优惠 */
+.discount-input {
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  margin-top: 16rpx;
+  padding: 0 24rpx;
+  background: #FFF9E6;
+  border-radius: 16rpx;
+}
+
+/* 按钮 */
+.btn-row {
+  display: flex;
+  gap: 16rpx;
+  padding: 0 32rpx;
+  margin-top: 32rpx;
+}
+
+.btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 24rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-reset {
+  background: #fff;
+  color: #666;
+  border: 1rpx solid #E0E0E0;
+}
+
+.btn-reset::after {
+  border: none;
+}
+
+.btn-calc {
+  background: #6B8EFF;
+  color: #fff;
+}
+
+.btn-calc::after {
+  border: none;
+}
+
+/* 结果 */
+.result {
+  background: #fff;
+  margin: 0 32rpx;
+  border-radius: 24rpx;
+  padding: 32rpx;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.result-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.result-close {
+  font-size: 36rpx;
+  color: #999;
+  padding: 0 12rpx;
+}
+
+/* 费用明细 */
+.result-detail {
+  margin-bottom: 24rpx;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+  font-size: 26rpx;
+}
+
+.detail-row.total {
+  padding-top: 16rpx;
+  margin-top: 8rpx;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.detail-name {
+  color: #666;
+}
+
+.detail-value {
+  color: #333;
+}
+
+.detail-row.total .detail-name {
+  font-weight: 500;
+  color: #1A1A1A;
+}
+
+.detail-row.total .detail-value {
+  font-weight: 600;
+  color: #FF4757;
+  font-size: 28rpx;
+}
+
+/* 男女费用 */
+.split-section {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.split-card {
+  flex: 1;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.split-card.male {
+  background: #F0F4FF;
+}
+
+.split-card.female {
+  background: #FFF0F5;
+}
+
+.split-title {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.split-card.male .split-title {
+  color: #6B8EFF;
+}
+
+.split-card.female .split-title {
+  color: #FF9EB3;
+}
+
+.split-fee {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.split-count {
+  font-size: 20rpx;
+  color: #999;
+}
+
+.split-total {
+  font-size: 20rpx;
+  color: #666;
+}
+
+.split-discount {
+  font-size: 18rpx;
+  color: #FF9500;
+}
+
+/* 每人明细 */
+.person-list {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx dashed #F0F0F0;
+}
+
+.person-title {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 12rpx;
   display: block;
 }
 
-.action-buttons {
+.person-tags {
   display: flex;
-  gap: 24rpx;
-  padding: 24rpx;
-  margin-bottom: 40rpx;
+  flex-wrap: wrap;
+  gap: 8rpx;
 }
 
-.action-buttons button {
-  flex: 1;
+.person-tag {
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.person-tag.male {
+  background: #F0F4FF;
+  color: #6B8EFF;
+}
+
+.person-tag.female {
+  background: #FFF0F5;
+  color: #FF9EB3;
+}
+
+.tag-fee {
+  font-weight: 500;
+}
+
+/* 确定费用按钮 */
+.btn-confirm {
+  width: 100%;
+  height: 88rpx;
+  margin-top: 24rpx;
+  background: linear-gradient(135deg, #1A1A1A 0%, #333 100%);
+  color: #fff;
+  border-radius: 24rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-confirm::after {
+  border: none;
+}
+
+/* 提示 */
+.tip {
+  text-align: center;
+  font-size: 22rpx;
+  color: #CCC;
+  padding: 24rpx;
+}
+
+/* 详细支付模块 */
+.payment-detail-section {
+  margin-top: 24rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.payment-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.payment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.payment-card {
+  background: #F7F8FA;
+  border-radius: 16rpx;
+  padding: 20rpx;
+}
+
+.payment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+  padding-bottom: 12rpx;
+  border-bottom: 1rpx solid #E8E8E8;
+}
+
+.payment-payer {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.payment-total {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FF4757;
+}
+
+.payment-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.payment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8rpx 0;
+}
+
+.payment-name {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.payment-info {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.payment-fee {
+  font-size: 26rpx;
+  color: #333;
+}
+
+.payment-tag {
+  font-size: 20rpx;
+  padding: 2rpx 8rpx;
+  background: #FFE8CC;
+  color: #FF9500;
+  border-radius: 8rpx;
 }

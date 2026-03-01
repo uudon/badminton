@@ -3,7 +3,9 @@
     "pages/index/index",
     "pages/activity/create",
     "pages/activity/detail",
-    "pages/activity/settle"
+    "pages/activity/settle",
+    "pages/settings/template",
+    "pages/settings/profile"
   ],
   "window": {
     "backgroundColor": "#F5F5F5",

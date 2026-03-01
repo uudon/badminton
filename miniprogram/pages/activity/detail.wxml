@@ -30,7 +30,26 @@
 
       <view class="info-row">
         <text class="icon">💰</text>
-        <text class="info-text">费用：男{{activity.malePrice}}元 / 女{{activity.femalePrice}}元</text>
+        <text class="info-text">
+          <text>费用：男</text>
+          <text wx:if="{{activity.malePrice === 0}}">免费</text>
+          <text wx:elif="{{activity.malePrice === -1}}">后付</text>
+          <text wx:else>{{activity.malePrice}}元</text>
+          <text> / 女</text>
+          <text wx:if="{{activity.femalePrice === 0}}">免费</text>
+          <text wx:elif="{{activity.femalePrice === -1}}">后付</text>
+          <text wx:else>{{activity.femalePrice}}元</text>
+        </text>
+      </view>
+
+      <view class="info-row" wx:if="{{activity.courtFee > 0}}">
+        <text class="icon">🏟️</text>
+        <text class="info-text">场地费：{{activity.courtFee}}元/小时</text>
+      </view>
+
+      <view class="info-row" wx:if="{{activity.shuttlecockFee > 0}}">
+        <text class="icon">🏸</text>
+        <text class="info-text">羽毛球：{{activity.shuttlecockFee}}元/个</text>
       </view>
 
       <view class="description" wx:if="{{activity.description}}">
@@ -59,13 +78,56 @@
         <text class="stat-label">女</text>
       </view>
     </view>
-    <view class="total-amount">
-      <text class="amount-label">总金额：</text>
+    <view class="total-amount" wx:if="{{stats.totalAmount > 0}}">
+      <text class="amount-label">报名费：</text>
       <text class="amount-value">¥{{stats.totalAmount}}</text>
     </view>
     <!-- 费用结算按钮 -->
     <view class="settle-btn-wrapper" wx:if="{{stats.confirmedCount > 0}}">
       <button class="btn-outline settle-btn" bindtap="onSettle">💰 查看费用结算</button>
+    </view>
+  </view>
+
+  <!-- 结算结果卡片 -->
+  <view class="card settle-result-card" wx:if="{{settleResult}}">
+    <view class="settle-result-header">
+      <text class="settle-result-title">📊 费用结算</text>
+      <text class="settle-result-date">{{settleResult.activityDate}}</text>
+    </view>
+
+    <!-- 费用明细 -->
+    <view class="settle-fee-detail">
+      <view class="settle-fee-row" wx:if="{{settleResult.courtFee > 0}}">
+        <text class="settle-fee-name">场地费</text>
+        <text class="settle-fee-value">{{settleResult.courtFee}}元</text>
+      </view>
+      <view class="settle-fee-row" wx:for="{{settleResult.ballFeeDetails}}" wx:key="name" wx:for-item="ball">
+        <text class="settle-fee-name">球{{ball.pricePerBall}}元/{{ball.count}}个</text>
+        <text class="settle-fee-value">{{ball.subtotal}}元</text>
+      </view>
+      <view class="settle-fee-row" wx:for="{{settleResult.otherFeeDetails}}" wx:key="name" wx:for-item="other">
+        <text class="settle-fee-name">{{other.name}}</text>
+        <text class="settle-fee-value">{{other.amount}}元</text>
+      </view>
+      <view class="settle-fee-row settle-total">
+        <text class="settle-fee-name">合计</text>
+        <text class="settle-fee-value">{{settleResult.totalFee}}元</text>
+      </view>
+    </view>
+
+    <!-- 人均费用 -->
+    <view class="settle-person-fee">
+      <view class="settle-person-item male">
+        <text class="settle-person-label">男生</text>
+        <text class="settle-person-fee">{{settleResult.maleFeePerPerson}}元</text>
+        <text class="settle-person-count">× {{settleResult.maleCount}}人</text>
+      </view>
+      <view class="settle-person-item female">
+        <text class="settle-person-label">女生</text>
+        <text class="settle-person-fee">{{settleResult.femaleFeePerPerson}}元</text>
+        <text class="settle-person-count">× {{settleResult.femaleCount}}人</text>
+        <text class="settle-discount" wx:if="{{settleResult.femaleDiscount > 0}}">优惠{{settleResult.femaleDiscount}}元</text>
+      </view>
     </view>
   </view>
 

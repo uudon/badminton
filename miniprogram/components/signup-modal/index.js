@@ -58,13 +58,26 @@ Component({
      * 重置表单
      */
     resetForm() {
-      this.setData({
-        formData: {
-          playerName: '',
-          gender: '',
-          remark: ''
+      const formData = {
+        playerName: '',
+        gender: '',
+        remark: ''
+      };
+
+      // 如果是本人报名（非代报），自动填入保存的个人信息
+      if (!this.data.isProxy) {
+        try {
+          const userInfo = wx.getStorageSync('user_info');
+          if (userInfo) {
+            formData.playerName = userInfo.name || '';
+            formData.gender = userInfo.gender || '';
+          }
+        } catch (e) {
+          console.error('读取个人信息失败', e);
         }
-      });
+      }
+
+      this.setData({ formData });
     },
 
     /**

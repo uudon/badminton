@@ -66,11 +66,32 @@ function removeSignup(activityId, signupId) {
   return callFunction('signup-remove', { activityId, signupId });
 }
 
+/**
+ * 更新活动实际使用量
+ * @param {string} activityId - 活动ID
+ * @param {object} usage - 使用量数据 { courtHoursUsed, shuttlecockCountUsed }
+ * @returns {Promise<any>}
+ */
+function updateActivityUsage(activityId, usage) {
+  return callFunction('activity-update-usage', { activityId, ...usage });
+}
+
+/**
+ * 删除活动
+ * @param {string} activityId - 活动ID
+ * @returns {Promise<any>}
+ */
+function deleteActivity(activityId) {
+  return callFunction('activity-delete', { activityId });
+}
+
 module.exports = {
   callFunction,
   getActivityList,
   getActivityDetail,
   createActivity,
   createSignup,
-  removeSignup
+  removeSignup,
+  updateActivityUsage,
+  deleteActivity
 };
