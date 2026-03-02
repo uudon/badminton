@@ -265,14 +265,5 @@ Page({
     } else {
       util.showToast('保存失败');
     }
-  },
-
-  /**
-   * 跳转到反馈页面
-   */
-  goToFeedback() {
-    wx.navigateTo({
-      url: '/pages/feedback/index'
-    });
   }
 });

@@ -4,6 +4,7 @@
     "pages/activity/create",
     "pages/activity/detail",
     "pages/activity/settle",
+    "pages/settings/index",
     "pages/settings/template",
     "pages/settings/profile",
     "pages/feedback/index"

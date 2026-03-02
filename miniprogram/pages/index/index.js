@@ -126,7 +126,7 @@ Page({
    */
   goToSettings() {
     wx.navigateTo({
-      url: '/pages/settings/template'
+      url: '/pages/settings/index'
     });
   },
 
