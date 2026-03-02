@@ -5,7 +5,8 @@
     "pages/activity/detail",
     "pages/activity/settle",
     "pages/settings/template",
-    "pages/settings/profile"
+    "pages/settings/profile",
+    "pages/feedback/index"
   ],
   "window": {
     "backgroundColor": "#F5F5F5",

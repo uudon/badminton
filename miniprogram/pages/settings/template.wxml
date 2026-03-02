@@ -193,4 +193,8 @@
   <view class="action-buttons">
     <button class="btn-primary" bindtap="onSave">保存设置</button>
   </view>
+
+  <view class="feedback-entry">
+    <text class="feedback-text" bindtap="goToFeedback">💬 意见反馈</text>
+  </view>
 </view>

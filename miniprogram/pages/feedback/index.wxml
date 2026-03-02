@@ -1,0 +1,66 @@
+<!--pages/feedback/index.wxml-->
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="title">意见反馈</text>
+    <text class="subtitle">帮助我们做得更好</text>
+  </view>
+
+  <!-- 反馈类型 -->
+  <view class="card">
+    <view class="card-label">反馈类型</view>
+    <view class="type-grid">
+      <view
+        class="type-item {{selectedType === item.id ? 'active' : ''}}"
+        wx:for="{{feedbackTypes}}"
+        wx:key="id"
+        bindtap="onSelectType"
+        data-type="{{item.id}}"
+      >
+        <text class="type-icon">{{item.icon}}</text>
+        <text class="type-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 反馈内容 -->
+  <view class="card">
+    <view class="card-label">
+      <text>反馈内容</text>
+      <text class="required">*</text>
+    </view>
+    <textarea
+      class="feedback-textarea"
+      placeholder="请详细描述您遇到的问题或建议..."
+      placeholder-class="textarea-placeholder"
+      value="{{content}}"
+      bindinput="onContentInput"
+      maxlength="{{maxLength}}"
+      auto-height
+      show-confirm-bar="{{false}}"
+    />
+    <view class="char-count">{{content.length}}/{{maxLength}}</view>
+  </view>
+
+  <!-- 联系方式 -->
+  <view class="card">
+    <view class="card-label">联系方式（选填）</view>
+    <input
+      class="contact-input"
+      placeholder="微信号/手机号/邮箱"
+      value="{{contact}}"
+      bindinput="onContactInput"
+    />
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="action-buttons">
+    <button
+      class="submit-btn"
+      bindtap="onSubmit"
+      disabled="{{submitting}}"
+    >
+      {{submitting ? '提交中...' : '提交反馈'}}
+    </button>
+  </view>
+</view>

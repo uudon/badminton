@@ -85,6 +85,15 @@ function deleteActivity(activityId) {
   return callFunction('activity-delete', { activityId });
 }
 
+/**
+ * 提交反馈
+ * @param {object} data - 反馈数据 { type, content, contact }
+ * @returns {Promise<any>}
+ */
+function createFeedback(data) {
+  return callFunction('feedback-create', data);
+}
+
 module.exports = {
   callFunction,
   getActivityList,
@@ -93,5 +102,6 @@ module.exports = {
   createSignup,
   removeSignup,
   updateActivityUsage,
-  deleteActivity
+  deleteActivity,
+  createFeedback
 };

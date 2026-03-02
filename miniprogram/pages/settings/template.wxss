@@ -265,3 +265,14 @@
 .action-buttons button::after {
   border: none;
 }
+
+/* 反馈入口 */
+.feedback-entry {
+  text-align: center;
+  padding: 32rpx;
+}
+
+.feedback-text {
+  font-size: 26rpx;
+  color: #6B8EFF;
+}
