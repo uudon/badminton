@@ -94,6 +94,46 @@ function createFeedback(data) {
   return callFunction('feedback-create', data);
 }
 
+/**
+ * 创建留言/回复
+ * @param {object} data - 留言数据 { activityId, content, type, parentId, anonymous, authorName }
+ * @returns {Promise<any>}
+ */
+function createMessage(data) {
+  return callFunction('message-create', data);
+}
+
+/**
+ * 获取活动留言列表
+ * @param {string} activityId - 活动ID
+ * @param {number} page - 页码
+ * @param {number} pageSize - 每页数量
+ * @returns {Promise<any>}
+ */
+function getMessageList(activityId, page = 1, pageSize = 10) {
+  return callFunction('message-list', { activityId, page, pageSize });
+}
+
+/**
+ * 获取留言的回复列表
+ * @param {string} commentId - 留言ID
+ * @param {number} page - 页码
+ * @param {number} pageSize - 每页数量
+ * @returns {Promise<any>}
+ */
+function getMessageReplies(commentId, page = 1, pageSize = 20) {
+  return callFunction('message-listReplies', { commentId, page, pageSize });
+}
+
+/**
+ * 删除留言/回复
+ * @param {string} messageId - 留言ID
+ * @returns {Promise<any>}
+ */
+function deleteMessage(messageId) {
+  return callFunction('message-delete', { messageId });
+}
+
 module.exports = {
   callFunction,
   getActivityList,
@@ -103,5 +143,9 @@ module.exports = {
   removeSignup,
   updateActivityUsage,
   deleteActivity,
-  createFeedback
+  createFeedback,
+  createMessage,
+  getMessageList,
+  getMessageReplies,
+  deleteMessage
 };

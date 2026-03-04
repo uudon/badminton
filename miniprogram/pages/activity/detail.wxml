@@ -132,20 +132,27 @@
   </view>
 
   <!-- 操作按钮 -->
-  <view class="action-buttons" wx:if="{{activityStatus !== 'ENDED'}}">
+  <view class="action-buttons">
     <button
       class="btn-primary action-btn-main"
       bindtap="onSignup"
       disabled="{{activityStatus === 'DEADLINE'}}"
+      wx:if="{{activityStatus !== 'ENDED'}}"
     >
       {{mainButtonText}}
     </button>
     <button
       class="btn-secondary action-btn-sub"
       bindtap="onProxySignup"
-      wx:if="{{activityStatus !== 'DEADLINE'}}"
+      wx:if="{{activityStatus !== 'ENDED' && activityStatus !== 'DEADLINE'}}"
     >
       替别人报名
+    </button>
+    <button
+      class="btn-outline action-btn-share"
+      open-type="share"
+    >
+      🔗 分享活动
     </button>
   </view>
 
@@ -205,6 +212,104 @@
       </view>
     </view>
   </view>
+
+  <!-- 留言板区域 -->
+  <view class="card message-card">
+    <view class="message-header">
+      <text class="message-title">💬 留言板</text>
+      <text class="message-count">{{messageTotal}}条留言</text>
+    </view>
+
+    <!-- 写留言按钮 -->
+    <view class="write-message-btn" bindtap="onWriteMessage">
+      <text class="write-icon">✏️</text>
+      <text class="write-text">写留言</text>
+    </view>
+
+    <!-- 留言列表 -->
+    <view class="message-list" wx:if="{{messages.length > 0}}">
+      <view
+        class="message-item"
+        wx:for="{{messages}}"
+        wx:key="_id"
+      >
+        <!-- 留言内容 -->
+        <view class="message-content-wrapper">
+          <view class="message-author">
+            <text class="author-name">{{item.authorDisplay}}</text>
+            <text class="message-time">{{item.timeDisplay}}</text>
+          </view>
+          <view class="message-text">{{item.content}}</view>
+          <view class="message-actions" wx:if="{{item.canDelete}}">
+            <text class="action-btn" bindtap="onDeleteMessage" data-item="{{item}}">删除</text>
+          </view>
+        </view>
+
+        <!-- 回复区域 -->
+        <view class="reply-section" wx:if="{{item.replyCount > 0}}">
+          <view class="reply-list">
+            <view
+              class="reply-item"
+              wx:for="{{item.displayReplies}}"
+              wx:for-item="reply"
+              wx:for-index="replyIndex"
+              wx:key="_id"
+            >
+              <view class="reply-author">
+                <text class="author-name">{{reply.authorDisplay}}</text>
+                <text class="reply-time">{{reply.timeDisplay}}</text>
+              </view>
+              <view class="reply-content-wrapper">
+                <text class="reply-text">{{reply.content}}</text>
+                <text
+                  class="reply-delete-btn"
+                  wx:if="{{reply.canDelete}}"
+                  bindtap="onDeleteMessage"
+                  data-item="{{reply}}"
+                >删除</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- 查看/收起全部回复 -->
+          <view class="view-all-replies" wx:if="{{item.replyCount > 3}}">
+            <text
+              class="view-all-text"
+              bindtap="onToggleReplies"
+              data-item="{{item}}"
+            >
+              {{item.expanded ? '收起回复' : '查看全部' + item.replyCount + '条回复'}}
+            </text>
+          </view>
+
+          <!-- 回复按钮 -->
+          <view class="reply-btn-wrapper">
+            <text class="reply-btn" bindtap="onReplyMessage" data-item="{{item}}">回复</text>
+          </view>
+        </view>
+
+        <!-- 无回复时的回复按钮 -->
+        <view class="reply-btn-wrapper" wx:if="{{item.replyCount === 0}}">
+          <text class="reply-btn" bindtap="onReplyMessage" data-item="{{item}}">回复</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="message-empty" wx:if="{{messages.length === 0 && !messageLoading}}">
+      <text class="empty-text">还没有留言，快来抢沙发吧~</text>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{messageHasMore}}">
+      <text class="load-more-text" bindtap="loadMoreMessages">加载更多留言</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="message-loading" wx:if="{{messageLoading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
 </view>
 
 <!-- 报名弹窗 -->
@@ -214,6 +319,42 @@
   isProxy="{{isProxySignup}}"
   bind:submit="onSignupSubmit"
 />
+
+<!-- 写留言弹窗 -->
+<view class="modal-overlay" wx:if="{{showWriteMessageModal}}" bindtap="onCloseWriteMessageModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">{{writeMessageType === 'COMMENT' ? '写留言' : '回复 ' + replyTargetName}}</text>
+      <text class="modal-close" bindtap="onCloseWriteMessageModal">✕</text>
+    </view>
+
+    <view class="modal-body">
+      <textarea
+        class="message-input"
+        placeholder="请输入留言内容（1-200字）"
+        maxlength="200"
+        auto-height
+        value="{{messageContent}}"
+        bindinput="onMessageContentInput"
+      />
+      <view class="char-count">{{messageContent.length}}/200</view>
+
+      <view class="anonymous-wrapper">
+        <checkbox
+          class="anonymous-checkbox"
+          checked="{{messageAnonymous}}"
+          bindtap="onAnonymousChange"
+        />
+        <text class="anonymous-label">匿名留言</text>
+      </view>
+    </view>
+
+    <view class="modal-footer">
+      <button class="modal-btn cancel-btn" bindtap="onCloseWriteMessageModal">取消</button>
+      <button class="modal-btn confirm-btn" bindtap="onSubmitMessage">发送</button>
+    </view>
+  </view>
+</view>
 
 <view class="loading-container" wx:if="{{loading}}">
   <text>加载中...</text>

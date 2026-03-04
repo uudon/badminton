@@ -299,6 +299,23 @@
   border: none;
 }
 
+.action-btn-share {
+  flex: 1;
+  height: 96rpx;
+  font-size: 26rpx;
+  background: #fff;
+  color: #1A1A1A;
+  border: 1rpx solid #E0E0E0;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn-share::after {
+  border: none;
+}
+
 /* 列表卡片 */
 .list-card {
   margin: 0 32rpx;
@@ -452,4 +469,350 @@
   font-size: 28rpx;
   color: #999;
   background: #F7F8FA;
+}
+
+/* ==================== 留言板样式 ==================== */
+
+/* 留言板卡片 */
+.message-card {
+  padding: 32rpx;
+  margin: 0 32rpx 24rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 2rpx 20rpx rgba(0, 0, 0, 0.04);
+}
+
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.message-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.message-count {
+  font-size: 24rpx;
+  color: #999;
+  background: #F5F5F5;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+/* 写留言按钮 */
+.write-message-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 20rpx;
+  background: linear-gradient(135deg, #1A1A1A 0%, #333 100%);
+  border-radius: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.write-icon {
+  font-size: 32rpx;
+}
+
+.write-text {
+  font-size: 28rpx;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* 留言列表 */
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.message-item {
+  padding: 24rpx;
+  background: #F7F8FA;
+  border-radius: 16rpx;
+}
+
+.message-content-wrapper {
+  margin-bottom: 16rpx;
+}
+
+.message-author {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.author-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.message-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.message-text {
+  font-size: 28rpx;
+  color: #1A1A1A;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.message-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12rpx;
+}
+
+.action-btn {
+  font-size: 24rpx;
+  color: #FF4757;
+  padding: 8rpx 16rpx;
+  background: #FFF0F0;
+  border-radius: 12rpx;
+}
+
+/* 回复区域 */
+.reply-section {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #E8E8E8;
+}
+
+.reply-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.reply-item {
+  padding: 16rpx;
+  background: #fff;
+  border-radius: 12rpx;
+}
+
+.reply-author {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.reply-time {
+  font-size: 20rpx;
+  color: #999;
+}
+
+.reply-content-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16rpx;
+}
+
+.reply-text {
+  flex: 1;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.reply-delete-btn {
+  font-size: 22rpx;
+  color: #FF4757;
+  padding: 4rpx 12rpx;
+  background: #FFF0F0;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+
+/* 查看/收起全部回复 */
+.view-all-replies {
+  text-align: center;
+  padding: 8rpx 0;
+}
+
+.view-all-text {
+  font-size: 24rpx;
+  color: #666;
+  padding: 8rpx 24rpx;
+  background: #E8E8E8;
+  border-radius: 20rpx;
+}
+
+/* 回复按钮 */
+.reply-btn-wrapper {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.reply-btn {
+  font-size: 24rpx;
+  color: #1A1A1A;
+  padding: 8rpx 20rpx;
+  background: #E8E8E8;
+  border-radius: 20rpx;
+}
+
+/* 空状态 */
+.message-empty {
+  text-align: center;
+  padding: 80rpx 0;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 加载更多 */
+.load-more {
+  text-align: center;
+  padding: 24rpx 0 8rpx;
+}
+
+.load-more-text {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 留言加载中 */
+.message-loading {
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* ==================== 写留言弹窗样式 ==================== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-end;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 100%;
+  background: #fff;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 32rpx;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.modal-close {
+  font-size: 40rpx;
+  color: #999;
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.message-input {
+  width: 100%;
+  min-height: 200rpx;
+  max-height: 400rpx;
+  padding: 20rpx;
+  background: #F7F8FA;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: #1A1A1A;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.char-count {
+  text-align: right;
+  font-size: 22rpx;
+  color: #999;
+}
+
+.anonymous-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 16rpx 0;
+}
+
+.anonymous-checkbox {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.anonymous-label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  height: 88rpx;
+  font-size: 28rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-btn::after {
+  border: none;
+}
+
+.cancel-btn {
+  background: #F5F5F5;
+  color: #666;
+}
+
+.confirm-btn {
+  background: linear-gradient(135deg, #1A1A1A 0%, #333 100%);
+  color: #fff;
 }
